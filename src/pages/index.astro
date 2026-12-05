@@ -117,7 +117,7 @@ import { principles, projects } from '../data/engineering';
       <div class="section-heading"><div><p class="eyebrow"><span class="eyebrow-mark"></span> Work / systems</p><h2 id="work-title">Systems I architected & built</h2></div></div>
       <GlassShowcase />
       <section class="bajutech-work" aria-labelledby="bajutech-work-title">
-        <h3 id="bajutech-work-title">BajuTech</h3>
+        <h3 id="bajutech-work-title"><a class="bajutech-company" href="https://bajutech.com/" target="_blank" rel="noopener noreferrer">BajuTech <Icon name="arrow-up-right" size={16} /></a></h3>
         <div class="project-list">
           {projects.map(({ title, category, description, href, diagram }) => (
             <article class="project-row">
@@ -225,7 +225,12 @@ import { principles, projects } from '../data/engineering';
 
 <style>
   .bajutech-work > h3 { margin: 0 0 .85rem; font-size: 1.55rem; }
-  .bajutech-copy { padding: clamp(.9rem, 2vw, 1.35rem); border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+  .bajutech-company { display: inline-flex; align-items: center; gap: .4rem; color: var(--ink); text-decoration: none; }
+  .bajutech-company:hover { color: var(--green); }
+  .bajutech-work .project-list { gap: .85rem; }
+  .bajutech-work .project-row { gap: 0; overflow: hidden; padding-top: 0; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); box-shadow: var(--shadow); }
+  .bajutech-copy { padding: clamp(.9rem, 2vw, 1.35rem); }
+  .bajutech-work .project-row > :global(.showcase) { border: 0; border-radius: 0; background: transparent; box-shadow: none; padding: 0 clamp(.9rem, 2vw, 1.35rem) clamp(.9rem, 2vw, 1.35rem); }
   .bajutech-copy .eyebrow { margin: 0 0 .4rem; }
   .bajutech-copy h4 { color: var(--ink); margin: 0; line-height: 1.15; letter-spacing: -.025em; font-size: clamp(1.35rem, 2.4vw, 1.9rem); }
   .bajutech-ownership { display: flex; align-items: center; gap: .4rem; margin: .55rem 0 .4rem; color: var(--green); font-size: .85rem; font-weight: 650; }

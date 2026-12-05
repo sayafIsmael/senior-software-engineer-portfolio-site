@@ -6,7 +6,7 @@ import { glassCompany, glassProjects, glassProjectPath } from '../../data/glass'
   <header class="glass-header">
     <img class="glass-logo" src="/images/glass/logo.webp" width="56" height="56" alt="" />
     <div>
-      <h3 id="glass-title">Glass</h3>
+      <h3 id="glass-title"><a class="glass-company" href={glassCompany} target="_blank" rel="noopener noreferrer">Glass</a></h3>
       <p class="glass-role">Software Engineer (Fullstack) <span>· Feb 2025–Jul 2026 · Full-time · United States, Remote</span></p>
       <p class="glass-description">Silicon Valley GovTech startup building tools for public procurement and payments.</p>
     </div>
@@ -37,6 +37,8 @@ import { glassCompany, glassProjects, glassProjectPath } from '../../data/glass'
   .glass-logo { border-radius: 10px; }
   .glass-header h3, .glass-copy h4 { color: var(--ink); margin: 0; letter-spacing: -.025em; line-height: 1.12; }
   .glass-header h3 { font-size: 1.55rem; }
+  .glass-company { color: inherit; text-decoration: none; }
+  .glass-company:hover { color: var(--green); }
   .glass-role { margin: .35rem 0 0; color: var(--ink); font-size: .85rem; font-weight: 700; }
   .glass-role span, .glass-description, .glass-summary { color: var(--muted); font-weight: 400; }
   .glass-description { margin: .35rem 0 0; font-size: .88rem; }
