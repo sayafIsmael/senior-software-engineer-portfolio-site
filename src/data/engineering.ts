@@ -34,6 +34,6 @@ export const process = [
 ] as const;
 
 export const projects = [
-  { number: '01', title: 'BajuTech Commerce — AI-Integrated E-Commerce Platform', status: 'Architecture & implementation', description: 'Next-gen multi-tenant commerce architecture orchestrating storefronts, real-time inventory, intelligent routing, and automated courier logistics into one high-throughput engine.', href: '/work/commerce-platform/', diagram: 'commerce' },
-  { number: '02', title: 'BajuTech Inbox — AI Customer Service & Automation', status: 'Production system', description: 'An AI-powered inbox that brings customer chats together, answers common questions, captures orders, and flags risky deliveries for review.', href: '/work/automation-system/', diagram: 'automation' },
+  { title: 'BajuTech Commerce', category: 'E-commerce and merchant operations', description: 'A platform for launching branded storefronts and managing products, inventory, orders, payments, and courier delivery from one workspace.', href: '/work/commerce-platform/', diagram: 'commerce' },
+  { title: 'BajuTech Inbox', category: 'AI customer service and automation', description: 'A shared inbox for Messenger, Instagram, and WhatsApp. It helps merchants answer product questions, check stock, capture orders, and hand conversations to staff.', href: '/work/automation-system/', diagram: 'automation' },
 ] as const;
