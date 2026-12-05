@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProductShowcase from '../../components/sections/ProductShowcase.astro';
+import BajuTechCaseDetails from '../../components/sections/BajuTechCaseDetails.astro';
+import { inboxCase } from '../../data/bajutech';
 import ProjectDiagram from '../../components/sections/ProjectDiagram.astro';
 ---
 <BaseLayout
@@ -9,17 +11,15 @@ import ProjectDiagram from '../../components/sections/ProjectDiagram.astro';
 >
   <article class="article-page container">
     <a href="/#work" class="article-back">← Back to selected systems</a>
-    <p class="eyebrow" style="margin-top:35px">SYSTEM DESIGN EXPLORATION / 02</p>
+    <p class="eyebrow" style="margin-top:35px">BAJUTECH / PRODUCT CASE STUDY</p>
     <h1>BajuTech Inbox — AI Customer Service &amp; Automation</h1>
-    <p class="article-intro">
-      An AI-integrated omnichannel communication and operational automation platform that translates high-velocity customer interactions, fraud verification signals, and order events into reliable, observable, and fully automated outcomes.
-    </p>
+    <p class="article-intro">An AI-assisted shared inbox for Messenger, Instagram, and WhatsApp. Merchant teams can answer questions, capture orders, and take over conversations that need a person.</p>
     <div class="article-meta">
       <span>Event-driven design</span>
       <span>Omnichannel inbox</span>
       <span>Reliability</span>
       <span>Workflow automation</span>
-      <span>Fraud prevention</span>
+      <span>Team handoff</span>
     </div>
 
     <h2>Product in action</h2>
@@ -27,29 +27,19 @@ import ProjectDiagram from '../../components/sections/ProjectDiagram.astro';
 
     <h2>The problem</h2>
     <p>
-      Merchants receive customer queries, order notifications, and operational alerts across multiple channels simultaneously. Without a centralised system, messages are missed, orders go unacknowledged, and fraud slips through. Notifying someone is only the beginning — the system must also know whether the event was delivered, acted on, retried, or escalated.
+      Merchants answer product, stock, and delivery questions across several messaging channels. A shared workspace gives staff the context to pick up a conversation and continue an order.
     </p>
 
     <h2>Conceptual flow</h2>
     <div class="case-diagram"><ProjectDiagram kind="automation" /></div>
 
-    <h2>Core capabilities</h2>
-    <ul>
-      <li><strong>Unified omnichannel inbox.</strong> Centralises customer messages, comments, and queries from multiple social and web channels into a single merchant dashboard — no channel goes unwatched.</li>
-      <li><strong>Order‑linked conversations.</strong> Every customer thread is attached to its related order, so support and fulfilment context are always visible in one place.</li>
-      <li><strong>Fraud risk assessment.</strong> Built‑in checks analyse customer history, delivery success rates, and behavioural signals before shipment — especially important for Cash‑on‑Delivery orders.</li>
-      <li><strong>Automated order capture.</strong> Incoming orders from social and web channels are captured automatically, preventing missed sales during high‑volume periods.</li>
-      <li><strong>Courier workflow automation.</strong> Parcel hand‑off to logistics partners is automated, eliminating duplicate data entry and ensuring dispatch happens on time.</li>
-      <li><strong>Acknowledgment state tracking.</strong> An alert being sent is not an alert being handled. The system tracks delivery, acknowledgment, and escalation state explicitly.</li>
-    </ul>
+    <BajuTechCaseDetails {...inboxCase} />
 
-    <h2>Architecture decisions</h2>
+    <h2>Design priorities</h2>
     <ul>
-      <li><strong>Durable events.</strong> Important business changes carry persistent identifiers and predictable delivery behaviour so nothing is silently lost.</li>
-      <li><strong>Idempotency.</strong> Duplicate event deliveries cannot create duplicate business actions — retries are safe by design.</li>
-      <li><strong>Acknowledgment state.</strong> The system distinguishes between "sent", "delivered", "read", and "acted on" — each is a distinct, observable state.</li>
-      <li><strong>Retries and escalation.</strong> Bounded retry attempts, exponential backoff, and a clear escalation path prevent silent failures.</li>
-      <li><strong>Visibility.</strong> Missed events, queue depth, retry rates, and time‑to‑acknowledgment are all measured and surfaced in operational dashboards.</li>
+      <li><strong>Conversation ownership.</strong> Staff assignment and pause controls determine when the assistant can respond.</li>
+      <li><strong>Store context.</strong> Link the merchant catalog so answers and order capture can use the store’s actual products and stock.</li>
+      <li><strong>Safe rollout.</strong> Try replies in Test Chat and review live conversations to decide where the workflow needs human support.</li>
     </ul>
 
     <div class="article-panel">

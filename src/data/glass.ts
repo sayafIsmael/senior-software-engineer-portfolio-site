@@ -7,7 +7,7 @@ export const glassProjects = [
     summary: 'A municipal procurement portal with role-based access, administrator review, approval and rejection, and digital signatures.',
     image: '/images/glass/sahuayo.webp', alt: 'Public homepage of the Municipality of Sahuayo procurement portal',
     credit: 'Launch screenshot courtesy of Glass', live: 'https://sahuayo.gcommerce.glass/', liveLabel: 'Visit the public portal',
-    proof: '45+ municipal departments · 700+ requests digitized in two months',
+    proof: 'Launched with the Municipality of Sahuayo in Michoacán, Mexico',
     context: 'Municipal departments in Sahuayo, Michoacán needed a single place to request purchases and follow them through approval. The portal also gives local businesses visibility through a verified supplier directory.',
     contribution: 'I built the municipal portal end to end, including role-based access control, permission-based features, digital signatures, and the workflow that routes requests to administrators for approval or rejection.',
     workflow: [
@@ -25,6 +25,7 @@ export const glassProjects = [
       { title: 'Municipal dashboard', detail: 'Signed-in government staff can submit individual or grouped requests and track approval status.' },
       { title: 'Purchase order issuance', detail: 'Once the supplier is selected and the purchase is approved, the portal issues the purchase order for pickup or delivery.' },
     ],
+    gallery: [{ image: '/images/glass/sahuayo-workflow.webp', caption: 'Public guide to Sahuayo’s procurement workflow' }],
     evidence: 'At launch, Glass reported that more than 700 purchase requests had been digitized in the first two months and more than 45 municipal departments were active. Glass reported these figures in September 2025.',
     source: 'https://secfinanzas.michoacan.gob.mx/digitalizacion-de-tramites-y-pagos-apoya-a-la-ciudadania-y-fortalece-transparencia-luis-navarro/',
     sourceLabel: 'Michoacán government announcement',
@@ -36,7 +37,7 @@ export const glassProjects = [
     summary: 'Bulk payouts, from batch creation and status tracking to disbursement and payment acceptance.',
     image: '/images/glass/pay.webp', alt: 'Glass Pay dashboard published by Glass',
     credit: 'Product image courtesy of Glass', live: 'https://pay.glass/login', liveLabel: 'Open Glass Pay sign-in',
-    proof: 'Used by Iowa State University',
+    proof: 'Used by Iowa State University in the U.S.',
     context: 'Glass Pay brings institutional payment workflows into one platform. Finance teams can create payments in bulk and track them as they move toward disbursement.',
     contribution: 'I contributed to approximately 60% of the features by my estimate, including the architecture and full-stack implementation of queue-based disbursement, bulk payouts, status tracking, and recipient payment acceptance.',
     workflow: [
@@ -55,6 +56,7 @@ export const glassProjects = [
       { title: 'Payee onboarding', detail: 'Payee registration collects banking and applicable tax details, including W-9 or W-8BEN forms.' },
       { title: 'Institutional workflows', detail: 'Glass Pay supports requester, administrator, and payee workflows and connects to ERP and e-procurement systems.' },
     ],
+    gallery: [{ image: '/images/glass/pay-signin.webp', caption: 'Public Glass Pay sign-in' }],
     evidence: 'Iowa State University documents Glass Pay as an outbound payment option for eligible payments to individuals and provides separate instructions for payee registration and payment acceptance.',
     source: 'https://www.procurement.iastate.edu/contract/glass-pay', sourceLabel: 'Iowa State Procurement Services',
     productSource: 'https://www.globenewswire.com/news-release/2025/10/01/3159595/0/en/Glass-Launches-Glass-Pay-Pioneering-a-New-Era-of-Public-Sector-Payments.html',
@@ -65,7 +67,7 @@ export const glassProjects = [
     summary: 'A government marketplace for product discovery, requests for quotation (RFQs), supplier evaluation, and purchasing.',
     image: '/images/glass/commerce-home-live.webp', alt: 'Current G-Commerce homepage showing marketplace navigation and product search',
     credit: 'Screenshot of the current public G-Commerce marketplace', live: 'https://gcommerce.glass/', liveLabel: 'Visit G-Commerce',
-    proof: 'Awarded platform in the U.S. GSA program',
+    proof: 'Awarded under the U.S. GSA Commercial Platforms Program',
     context: 'G-Commerce brings product discovery and routine government purchasing into a public-sector marketplace.',
     contribution: 'I contributed to approximately 40% of the features by my estimate, working across architecture decisions, backend development, frontend design, and integration. My work spanned requests for quotation (RFQs), vendor and supplier modules, product reviews, and marketplace purchasing features.',
     workflow: [

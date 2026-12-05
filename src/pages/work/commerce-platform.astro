@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProductShowcase from '../../components/sections/ProductShowcase.astro';
+import BajuTechCaseDetails from '../../components/sections/BajuTechCaseDetails.astro';
+import { commerceCase } from '../../data/bajutech';
 import ProjectDiagram from '../../components/sections/ProjectDiagram.astro';
 ---
 <BaseLayout
@@ -9,11 +11,9 @@ import ProjectDiagram from '../../components/sections/ProjectDiagram.astro';
 >
   <article class="article-page container">
     <a href="/#work" class="article-back">← Back to selected systems</a>
-    <p class="eyebrow" style="margin-top:35px">SYSTEM CASE STUDY / 01</p>
+    <p class="eyebrow" style="margin-top:35px">BAJUTECH / PRODUCT CASE STUDY</p>
     <h1>BajuTech Commerce — AI-Integrated E-Commerce Platform</h1>
-    <p class="article-intro">
-      A unified, high-throughput commerce platform engineered for omnichannel retailers and social-commerce operators — integrating automated order pipelines, real-time inventory synchronization, and logistics intelligence into one resilient engine.
-    </p>
+    <p class="article-intro">A storefront and operations platform that brings product listings, orders, payments, and courier delivery into one merchant workspace.</p>
     <div class="article-meta">
       <span>Full-stack</span>
       <span>Multi-tenant architecture</span>
@@ -36,15 +36,7 @@ import ProjectDiagram from '../../components/sections/ProjectDiagram.astro';
       This diagram illustrates the major responsibility boundaries. Each box represents a logical ownership domain — not necessarily a separate deployable microservice.
     </p>
 
-    <h2>Core capabilities</h2>
-    <ul>
-      <li><strong>Centralised order management.</strong> Consolidates orders from social pages, online storefronts, and offline channels into a single workflow — statuses move from pending → processing → shipped → delivered with no manual re‑entry.</li>
-      <li><strong>Catalogue & product management.</strong> Add, edit, and organise product listings, variants, pricing, and stock descriptions. Changes propagate instantly across all connected storefronts.</li>
-      <li><strong>Real‑time inventory tracking.</strong> Stock levels update as orders are confirmed, preventing overselling and triggering low‑stock alerts before supply runs out.</li>
-      <li><strong>Courier & logistics integration.</strong> Automates parcel hand‑off data to delivery partners, eliminating duplicate entry and reducing missed shipments.</li>
-      <li><strong>Hybrid online + offline operations.</strong> Syncs digital storefronts with traditional offline sales channels, giving merchants one dashboard for the entire business.</li>
-      <li><strong>Mobile‑optimised dashboards.</strong> Merchants manage their full workflow from any device, with responsive UI that surfaces the most important actions first.</li>
-    </ul>
+    <BajuTechCaseDetails {...commerceCase} />
 
     <h2>The decisions that matter</h2>
     <ul>

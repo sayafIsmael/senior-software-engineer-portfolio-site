@@ -29,7 +29,7 @@ const related = glassProjects.filter(({ slug }) => slug !== project.slug);
       <figcaption>{project.credit}</figcaption>
     </figure>
     {project.gallery && <section aria-labelledby="case-previews">
-      <h2 id="case-previews">Marketplace previews</h2>
+      <h2 id="case-previews">Product screenshots</h2>
       <div class="case-gallery">
         {project.gallery.map(({ image, caption }) => <figure><a href={image} aria-label={'Open full image for ' + caption}><img src={image} alt={caption} width="1440" height="810" loading="lazy" decoding="async" /></a><figcaption>{caption}</figcaption></figure>)}
       </div>
@@ -58,7 +58,7 @@ const related = glassProjects.filter(({ slug }) => slug !== project.slug);
       <h2 id="case-capabilities">Platform capabilities</h2>
       <div class="case-modules">{project.capabilities.map(({ title, detail }) => <div><h3>{title}</h3><p>{detail}</p></div>)}</div>
     </section>
-    <h2>In production</h2>
+    <h2>{project.slug === 'sahuayo' ? 'Launch in Mexico' : 'Use in the United States'}</h2>
     <p>{project.evidence}</p>
     <ul>
       <li><a href={project.source} target="_blank" rel="noopener noreferrer">{project.sourceLabel}</a></li>
@@ -101,5 +101,6 @@ const related = glassProjects.filter(({ slug }) => slug !== project.slug);
   .glass-case .case-live h2, .glass-case .case-live p { margin: 0; }
   .case-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
   .case-gallery figure { margin: 0; }
+  .case-gallery figure:only-child { grid-column: 1 / -1; }
   @media (max-width: 600px) { .glass-case .case-workflow, .case-outcomes, .case-modules, .case-gallery { grid-template-columns: 1fr; } }
 </style>

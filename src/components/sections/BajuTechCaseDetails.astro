@@ -1,0 +1,28 @@
+---
+interface Item { title: string; detail: string }
+interface Props { workflow: Item[]; capabilities: Item[] }
+const { workflow, capabilities } = Astro.props;
+---
+<section aria-labelledby="product-workflow">
+  <h2 id="product-workflow">How it works</h2>
+  <ol class="workflow">
+    {workflow.map(({ title, detail }) => <li><h3>{title}</h3><p>{detail}</p></li>)}
+  </ol>
+</section>
+<section aria-labelledby="product-capabilities">
+  <h2 id="product-capabilities">Platform capabilities</h2>
+  <div class="capabilities">
+    {capabilities.map(({ title, detail }) => <div><h3>{title}</h3><p>{detail}</p></div>)}
+  </div>
+</section>
+<style>
+  .workflow, .capabilities { display: grid; gap: .75rem; }
+  .workflow { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 0; list-style-position: inside; }
+  .capabilities { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .workflow li, .capabilities > div { margin: 0; padding: 1rem; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+  .workflow li::marker { color: var(--green); font-weight: 700; }
+  .workflow h3 { display: inline; }
+  h3 { margin: 0; font-size: 1rem; }
+  .workflow p, .capabilities p { margin: .35rem 0 0; color: var(--muted); font-size: .9rem; }
+  @media (max-width: 640px) { .workflow, .capabilities { grid-template-columns: 1fr; } }
+</style>
