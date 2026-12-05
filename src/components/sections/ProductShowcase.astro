@@ -40,6 +40,7 @@ const features = commerce ? [
     <a class="preview-link" href={detailsHref ?? target} target={detailsHref ? undefined : '_blank'} rel={detailsHref ? undefined : 'noopener noreferrer'} aria-label={(detailsHref ? 'View details for ' : 'Open live site for ') + title}></a>
   </div>
 
+  <slot />
   {!detailsHref && <details class="feature-list" open>
       <summary class="feature-heading" id={kind + '-features'}>
         <span>Key features</span>
@@ -68,7 +69,7 @@ const features = commerce ? [
 
 <style>
   .portfolio-preview { position: relative; display: grid; min-width: 0; }
-  .showcase-linked { grid-template-rows: 1fr auto; }
+  .showcase-linked { grid-template-rows: auto 1fr auto; }
   .preview-link { position: absolute; inset: 0; border-radius: 4px; }
   .preview-link:is(:hover,:focus-visible) { box-shadow: inset 0 0 0 2px var(--green); }
   @media (prefers-reduced-motion: no-preference) {

@@ -121,13 +121,14 @@ import { principles, projects } from '../data/engineering';
         <div class="project-list">
           {projects.map(({ title, category, description, href, diagram }) => (
             <article class="project-row">
-              <header class="bajutech-copy">
-                <p class="eyebrow">{category}</p>
-                <h4>{title}</h4>
-                <p class="bajutech-ownership"><Icon name="check-circle" size={15} /> Designed and built end to end</p>
-                <p class="bajutech-summary">{description}</p>
-              </header>
-              <ProductShowcase kind={diagram} detailsHref={href} />
+              <ProductShowcase kind={diagram} detailsHref={href}>
+                <header class="bajutech-copy">
+                  <p class="eyebrow">{category}</p>
+                  <h4><a href={href}>{title}</a></h4>
+                  <p class="bajutech-ownership"><Icon name="check-circle" size={15} /> Designed and built end to end</p>
+                  <p class="bajutech-summary">{description}</p>
+                </header>
+              </ProductShowcase>
             </article>
           ))}
         </div>
@@ -228,11 +229,12 @@ import { principles, projects } from '../data/engineering';
   .bajutech-company { display: inline-flex; align-items: center; gap: .4rem; color: var(--ink); text-decoration: none; }
   .bajutech-company:hover { color: var(--green); }
   .bajutech-work .project-list { gap: .85rem; }
-  .bajutech-work .project-row { gap: 0; overflow: hidden; padding-top: 0; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); box-shadow: var(--shadow); }
-  .bajutech-copy { padding: clamp(.9rem, 2vw, 1.35rem); }
-  .bajutech-work .project-row > :global(.showcase) { border: 0; border-radius: 0; background: transparent; box-shadow: none; padding: 0 clamp(.9rem, 2vw, 1.35rem) clamp(.9rem, 2vw, 1.35rem); }
+  .bajutech-work .project-row { grid-row: auto; grid-template-rows: 1fr; gap: 0; padding-top: 0; border: 0; }
+  .bajutech-copy { padding: .65rem .15rem 0; }
   .bajutech-copy .eyebrow { margin: 0 0 .4rem; }
   .bajutech-copy h4 { color: var(--ink); margin: 0; line-height: 1.15; letter-spacing: -.025em; font-size: clamp(1.35rem, 2.4vw, 1.9rem); }
+  .bajutech-copy h4 a { color: inherit; text-decoration: none; }
+  .bajutech-copy h4 a:hover { color: var(--green); text-decoration: underline; }
   .bajutech-ownership { display: flex; align-items: center; gap: .4rem; margin: .55rem 0 .4rem; color: var(--green); font-size: .85rem; font-weight: 650; }
   .bajutech-ownership :global(svg) { flex: none; }
   .bajutech-summary { margin: 0; color: var(--muted); line-height: 1.55; font-size: .9rem; }
