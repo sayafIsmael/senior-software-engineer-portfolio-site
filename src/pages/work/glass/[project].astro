@@ -28,6 +28,12 @@ const related = glassProjects.filter(({ slug }) => slug !== project.slug);
       <img src={project.image} alt={project.alt} decoding="async" />
       <figcaption>{project.credit}</figcaption>
     </figure>
+    {project.gallery && <section aria-labelledby="case-previews">
+      <h2 id="case-previews">Marketplace previews</h2>
+      <div class="case-gallery">
+        {project.gallery.map(({ image, caption }) => <figure><a href={image} aria-label={'Open full image for ' + caption}><img src={image} alt={caption} width="1440" height="810" loading="lazy" decoding="async" /></a><figcaption>{caption}</figcaption></figure>)}
+      </div>
+    </section>}
 
     <h2>The product</h2>
     <p>{project.context}</p>
@@ -48,11 +54,16 @@ const related = glassProjects.filter(({ slug }) => slug !== project.slug);
         {project.modules.map(({ title, detail }) => <div><h3>{title}</h3><p>{detail}</p></div>)}
       </div>
     </section>
+    <section aria-labelledby="case-capabilities">
+      <h2 id="case-capabilities">Platform capabilities</h2>
+      <div class="case-modules">{project.capabilities.map(({ title, detail }) => <div><h3>{title}</h3><p>{detail}</p></div>)}</div>
+    </section>
     <h2>In production</h2>
     <p>{project.evidence}</p>
     <ul>
       <li><a href={project.source} target="_blank" rel="noopener noreferrer">{project.sourceLabel}</a></li>
       {project.productSource && <li><a href={project.productSource} target="_blank" rel="noopener noreferrer">Glass product announcement</a></li>}
+      {project.capabilitiesSource && <li><a href={project.capabilitiesSource} target="_blank" rel="noopener noreferrer">Glass supplier experience announcement</a></li>}
     </ul>
 
     <nav class="case-related" aria-label="More work at Glass">
@@ -88,5 +99,7 @@ const related = glassProjects.filter(({ slug }) => slug !== project.slug);
   .case-related a { display: inline-flex; align-items: center; gap: .35rem; margin: 0 1rem .5rem 0; }
   .case-live { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.5rem; padding: 1.1rem; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
   .glass-case .case-live h2, .glass-case .case-live p { margin: 0; }
-  @media (max-width: 600px) { .glass-case .case-workflow, .case-outcomes, .case-modules { grid-template-columns: 1fr; } }
+  .case-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+  .case-gallery figure { margin: 0; }
+  @media (max-width: 600px) { .glass-case .case-workflow, .case-outcomes, .case-modules, .case-gallery { grid-template-columns: 1fr; } }
 </style>
