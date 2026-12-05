@@ -35,9 +35,19 @@ const related = glassProjects.filter(({ slug }) => slug !== project.slug);
     <p>{project.contribution}</p>
     <h2>{project.slug === 'glass-pay' ? 'Finance team workflow' : 'How it works'}</h2>
     <ol class="case-workflow">
-      {project.workflow.map((step) => <li>{step}</li>)}
+      {project.workflow.map((step, index) => <li><span aria-hidden="true">{index + 1}</span><div><strong>{step.title}</strong><p>{step.detail}</p></div></li>)}
     </ol>
+    {project.slug === 'sahuayo' && <div class="case-outcomes" aria-label="Review outcomes">
+      <p><Icon name="check-circle" size={18} /><span><strong>Approved</strong> · Continue to the purchase-order process once a supplier is selected.</span></p>
+      <p><Icon name="file-text" size={18} /><span><strong>Rejected</strong> · Record the review outcome without moving the request to purchase-order issuance.</span></p>
+    </div>}
     {project.slug === 'glass-pay' && <p><strong>For recipients</strong> · Payees can register and accept eligible payments through the recipient portal.</p>}
+    <section aria-labelledby="case-modules">
+      <h2 id="case-modules">Features I worked on</h2>
+      <div class="case-modules">
+        {project.modules.map(({ title, detail }) => <div><h3>{title}</h3><p>{detail}</p></div>)}
+      </div>
+    </section>
     <h2>In production</h2>
     <p>{project.evidence}</p>
     <ul>
@@ -49,6 +59,10 @@ const related = glassProjects.filter(({ slug }) => slug !== project.slug);
       <h2>More work at Glass</h2>
       {related.map((item) => <a href={glassProjectPath(item.slug)}>{item.name} <Icon name="arrow-up-right" size={16} /></a>)}
     </nav>
+    <footer class="case-live">
+      <div><h2>Explore the live product</h2><p>{project.name}</p></div>
+      <a class="button button--primary" href={project.live} target="_blank" rel="noopener noreferrer">{project.liveLabel} <Icon name="arrow-up-right" size={16} /></a>
+    </footer>
   </article>
 </BaseLayout>
 
@@ -60,10 +74,19 @@ const related = glassProjects.filter(({ slug }) => slug !== project.slug);
   figure { margin: 0 0 2rem; }
   figure img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 12px; }
   figcaption { margin-top: .45rem; color: var(--muted); font-size: .8rem; }
-  .glass-case .case-workflow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65rem; padding: 0; list-style-position: inside; }
-  .glass-case .case-workflow li { margin: 0; padding: .85rem; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
-  .case-workflow li::marker { color: var(--green); font-weight: 700; }
+  .glass-case .case-workflow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65rem; padding: 0; list-style: none; }
+  .glass-case .case-workflow li { display: flex; align-items: flex-start; gap: .65rem; margin: 0; padding: .85rem; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
+  .glass-case .case-workflow p { margin: .35rem 0 0; color: var(--muted); font-size: .88rem; }
+  .case-workflow li span { display: grid; place-items: center; flex: none; width: 1.85rem; height: 1.85rem; border-radius: 50%; color: var(--green); background: var(--mint); font-weight: 750; }
+  .case-outcomes, .case-modules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
+  .glass-case .case-outcomes p, .case-modules > div { margin: 0; padding: .9rem; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
+  .case-outcomes p { display: flex; align-items: baseline; gap: .5rem; }
+  .case-outcomes :global(svg) { flex: none; align-self: start; color: var(--green); }
+  .case-modules h3 { margin: 0 0 .35rem; font-size: 1rem; }
+  .glass-case .case-modules p { margin: 0; color: var(--muted); }
   .case-related { margin-top: 2rem; border-top: 1px solid var(--border); }
   .case-related a { display: inline-flex; align-items: center; gap: .35rem; margin: 0 1rem .5rem 0; }
-  @media (max-width: 600px) { .glass-case .case-workflow { grid-template-columns: 1fr; } }
+  .case-live { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.5rem; padding: 1.1rem; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+  .glass-case .case-live h2, .glass-case .case-live p { margin: 0; }
+  @media (max-width: 600px) { .glass-case .case-workflow, .case-outcomes, .case-modules { grid-template-columns: 1fr; } }
 </style>
