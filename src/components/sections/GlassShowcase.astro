@@ -1,0 +1,64 @@
+---
+import Icon from '../ui/Icon.astro';
+import { glassCompany, glassProjects, glassProjectPath } from '../../data/glass';
+---
+<section id="glass-work" class="glass-work" aria-labelledby="glass-title">
+  <header class="glass-header">
+    <img class="glass-logo" src="/images/glass/logo.webp" width="56" height="56" alt="" />
+    <div>
+      <h3 id="glass-title">Glass</h3>
+      <p class="glass-role">Software Engineer (Fullstack) <span>· Feb 2025–Jul 2026 · Full-time · United States, Remote</span></p>
+      <p class="glass-description">Silicon Valley GovTech startup building tools for public procurement and payments.</p>
+    </div>
+    <a class="company-link" href={glassCompany} target="_blank" rel="noopener noreferrer">Company profile <Icon name="arrow-up-right" size={15} /></a>
+  </header>
+  <div class="glass-grid">
+    {glassProjects.map((project, index) => (
+      <article class:list={['glass-project', { featured: index === 0 }]}>
+        <a class="glass-preview" href={glassProjectPath(project.slug)} tabindex="-1" aria-hidden="true">
+          <img src={project.image} alt="" loading="lazy" decoding="async" width="1280" height="800" />
+        </a>
+        <div class="glass-copy">
+          <p class="eyebrow">{project.category}</p>
+          <h4>{project.name}</h4>
+          <p class="glass-ownership">{project.role}</p>
+          <p class="glass-summary">{project.summary}</p>
+          <p class="glass-proof"><Icon name="check-circle" size={15} /> {project.proof}</p>
+          <a class="button button--primary glass-details" href={glassProjectPath(project.slug)} aria-label={'View details for ' + project.name}><Icon name="eye" size={16} /> View details</a>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .glass-work { margin-bottom: clamp(1.6rem, 4vw, 3rem); scroll-margin-top: 5rem; }
+  .glass-header { display: grid; grid-template-columns: auto 1fr auto; align-items: start; gap: 1rem; padding: clamp(.9rem, 2.4vw, 1.5rem); background: var(--surface); border: 1px solid var(--border); border-radius: 12px; margin-bottom: .85rem; }
+  .glass-logo { border-radius: 10px; }
+  .glass-header h3, .glass-copy h4 { color: var(--ink); margin: 0; letter-spacing: -.025em; line-height: 1.12; }
+  .glass-header h3 { font-size: 1.55rem; }
+  .glass-role { margin: .35rem 0 0; color: var(--ink); font-size: .85rem; font-weight: 700; }
+  .glass-role span, .glass-description, .glass-summary { color: var(--muted); font-weight: 400; }
+  .glass-description { margin: .35rem 0 0; font-size: .88rem; }
+  .company-link { display: inline-flex; align-items: center; gap: .35rem; font-size: .82rem; font-weight: 700; color: var(--green); }
+  .glass-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; }
+  .glass-project { min-width: 0; display: grid; grid-template-rows: auto 1fr; overflow: hidden; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); box-shadow: var(--shadow); }
+  .featured { grid-column: 1 / -1; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); grid-template-rows: auto; }
+  .glass-preview { min-width: 0; display: block; overflow: hidden; aspect-ratio: 16 / 10; background: var(--surface-low); }
+  .glass-preview img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+  .glass-copy { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(.9rem, 2.4vw, 1.65rem); }
+  .featured .glass-copy { justify-content: center; }
+  .glass-copy .eyebrow { margin: 0 0 .5rem; }
+  .glass-copy h4 { font-size: clamp(1.4rem, 2.4vw, 2rem); }
+  .glass-ownership { margin: .55rem 0 .35rem; font-weight: 700; color: var(--ink); font-size: .88rem; }
+  .glass-summary { margin: 0 0 .65rem; line-height: 1.55; font-size: .9rem; }
+  .glass-proof { display: flex; align-items: center; gap: .4rem; margin: 0 0 1rem; color: var(--green); font-size: .8rem; font-weight: 650; }
+  .glass-proof :global(svg) { flex: none; }
+  .glass-details { margin-top: auto; gap: .4rem; }
+  .featured .glass-details { margin-top: 0; }
+  @media (max-width: 700px) {
+    .glass-grid, .featured { grid-template-columns: minmax(0, 1fr); }
+    .glass-header { grid-template-columns: auto minmax(0, 1fr); }
+    .company-link { grid-column: 2; }
+  }
+</style>

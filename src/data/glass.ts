@@ -1,0 +1,50 @@
+export const glassCompany = 'https://www.linkedin.com/company/glassgovtech/';
+
+export const glassProjects = [
+  {
+    slug: 'sahuayo', name: 'Municipality of Sahuayo', category: 'Municipal procurement',
+    role: 'Built the portal end to end',
+    summary: 'A digital one-stop shop for municipal purchase requests, approvals, purchase orders, and local suppliers.',
+    image: '/images/glass/sahuayo.webp', alt: 'Public homepage of the Municipality of Sahuayo procurement portal',
+    credit: 'Launch screenshot courtesy of Glass', live: 'https://sahuayo.gcommerce.glass/', liveLabel: 'Visit the public portal',
+    proof: 'Launched with the Municipality of Sahuayo',
+    context: 'Municipal departments in Sahuayo, Michoacán needed a single place to request purchases and follow them through approval. The portal also gives local businesses visibility through a verified supplier directory.',
+    contribution: 'I built the municipal portal end to end, bringing the public entry point and the procurement workflow together for municipal teams and local suppliers.',
+    workflow: ['Submit a purchase request', 'Track approval', 'Issue a purchase order'],
+    evidence: 'The Michoacán government reported the launch of the portal as part of Sahuayo’s effort to digitize its procurement process.',
+    source: 'https://secfinanzas.michoacan.gob.mx/digitalizacion-de-tramites-y-pagos-apoya-a-la-ciudadania-y-fortalece-transparencia-luis-navarro/',
+    sourceLabel: 'Michoacán government announcement',
+    productSource: 'https://www.globenewswire.com/news-release/2025/09/23/3154753/0/en/Sahuayo-Mexico-Launches-Digital-Public-Procurement-One-Stop-Shop-with-Glass-Michoac%C3%A1n-s-First-Fully-Paperless-Procurement-System.html',
+  },
+  {
+    slug: 'glass-pay', name: 'Glass Pay', category: 'Payment orchestration',
+    role: 'Queue-based architecture and full-stack development',
+    summary: 'Bulk payouts, from batch creation and status tracking to disbursement and payment acceptance.',
+    image: '/images/glass/pay.webp', alt: 'Glass Pay dashboard published by Glass',
+    credit: 'Product image courtesy of Glass', live: 'https://pay.glass/login', liveLabel: 'Open Glass Pay sign-in',
+    proof: 'Used by Iowa State University',
+    context: 'Glass Pay brings institutional payment workflows into one platform. Finance teams can create payments in bulk and track them as they move toward disbursement.',
+    contribution: 'I contributed to the architecture and full-stack implementation of a queue-based disbursement workflow. The queue allows processing to happen after a batch is submitted, while payment statuses give operators visibility from pending through disbursement. Recipients can use the payee portal to claim eligible payments.',
+    workflow: ['Create a payment batch', 'Process disbursements through a queue', 'Track payment status'],
+    evidence: 'Iowa State University documents Glass Pay as an outbound payment option for eligible payments to individuals and provides separate instructions for payee registration and payment acceptance.',
+    source: 'https://www.procurement.iastate.edu/contract/glass-pay', sourceLabel: 'Iowa State Procurement Services',
+    productSource: 'https://www.globenewswire.com/news-release/2025/10/01/3159595/0/en/Glass-Launches-Glass-Pay-Pioneering-a-New-Era-of-Public-Sector-Payments.html',
+  },
+  {
+    slug: 'g-commerce', name: 'G-Commerce', category: 'Government marketplace',
+    role: 'Substantial implementation contribution',
+    summary: 'A marketplace that helps government buyers find products and suppliers for routine public purchases.',
+    image: '/images/glass/commerce.webp', alt: 'G-Commerce federal marketplace homepage published in July 2026',
+    credit: 'July 2026 product image courtesy of Glass', live: 'https://gcommerce.glass/', liveLabel: 'Visit G-Commerce',
+    proof: 'Awarded platform in the U.S. GSA program',
+    context: 'G-Commerce brings product discovery and routine government purchasing into a public-sector marketplace.',
+    contribution: 'I contributed substantially to the implementation during my tenure at Glass. The preview shows the federal marketplace as Glass presented it in July 2026, during my time on the product.',
+    workflow: ['Find products', 'Evaluate suppliers', 'Complete a purchase'],
+    evidence: 'The U.S. General Services Administration lists G-Commerce among the awarded platforms in its Commercial Platforms Program.',
+    source: 'https://www.gsa.gov/buy-through-us/purchasing-programs/commercial-platforms-program/awarded-platforms',
+    sourceLabel: 'GSA awarded platforms',
+    productSource: 'https://rss.globenewswire.com/news-release/2026/07/01/3320827/0/en/glass-marks-two-years-transforming-federal-procurement-with-g-commerce.html',
+  },
+];
+
+export const glassProjectPath = (slug: string) => '/work/glass/' + slug + '/';

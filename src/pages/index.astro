@@ -5,6 +5,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/ui/Icon.astro';
 import CalendlyBooking from '../components/ui/CalendlyBooking.astro';
 import ProductShowcase from '../components/sections/ProductShowcase.astro';
+import GlassShowcase from '../components/sections/GlassShowcase.astro';
 import { site, youtubeId } from '../data/site';
 import { principles, projects } from '../data/engineering';
 ---
@@ -114,6 +115,7 @@ import { principles, projects } from '../data/engineering';
 
     <section id="work" class="section section-rule" aria-labelledby="work-title">
       <div class="section-heading"><div><p class="eyebrow"><span class="eyebrow-mark"></span> Work / systems</p><h2 id="work-title">Systems I architected & built</h2></div></div>
+      <GlassShowcase />
       <div class="project-list">
         {projects.map(({ title, href, diagram }) => (
           <article class="project-row">

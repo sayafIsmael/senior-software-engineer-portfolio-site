@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Icon from '../../../components/ui/Icon.astro';
+import { glassCompany, glassProjects, glassProjectPath } from '../../../data/glass';
+
+export function getStaticPaths() {
+  return glassProjects.map((project) => ({ params: { project: project.slug }, props: { project } }));
+}
+
+const { project } = Astro.props;
+const related = glassProjects.filter(({ slug }) => slug !== project.slug);
+---
+<BaseLayout title={project.name + ' · Glass case study | Abu Sayaf'} description={project.summary}>
+  <article class="article-page container glass-case">
+    <a class="article-back" href="/#glass-work">← Back to work at Glass</a>
+    <header>
+      <p class="eyebrow">Glass / {project.category}</p>
+      <h1>{project.name}</h1>
+      <p class="article-intro">{project.summary}</p>
+      <p class="case-role"><strong>{project.role}</strong> · Software Engineer (Fullstack)</p>
+      <div class="case-actions">
+        <a class="button button--primary" href={project.live} target="_blank" rel="noopener noreferrer">{project.liveLabel} <Icon name="arrow-up-right" size={16} /></a>
+        <a class="button button--ghost" href={glassCompany} target="_blank" rel="noopener noreferrer">About Glass <Icon name="arrow-up-right" size={16} /></a>
+      </div>
+    </header>
+
+    <figure>
+      <img src={project.image} alt={project.alt} decoding="async" />
+      <figcaption>{project.credit}</figcaption>
+    </figure>
+
+    <h2>The product</h2>
+    <p>{project.context}</p>
+    <h2>My contribution</h2>
+    <p>{project.contribution}</p>
+    <h2>{project.slug === 'glass-pay' ? 'Finance team workflow' : 'How it works'}</h2>
+    <ol class="case-workflow">
+      {project.workflow.map((step) => <li>{step}</li>)}
+    </ol>
+    {project.slug === 'glass-pay' && <p><strong>For recipients</strong> · Payees can register and accept eligible payments through the recipient portal.</p>}
+    <h2>In production</h2>
+    <p>{project.evidence}</p>
+    <ul>
+      <li><a href={project.source} target="_blank" rel="noopener noreferrer">{project.sourceLabel}</a></li>
+      {project.productSource && <li><a href={project.productSource} target="_blank" rel="noopener noreferrer">Glass product announcement</a></li>}
+    </ul>
+
+    <nav class="case-related" aria-label="More work at Glass">
+      <h2>More work at Glass</h2>
+      {related.map((item) => <a href={glassProjectPath(item.slug)}>{item.name} <Icon name="arrow-up-right" size={16} /></a>)}
+    </nav>
+  </article>
+</BaseLayout>
+
+<style>
+  header { margin: 2rem 0 1.6rem; }
+  .case-role { color: var(--muted); }
+  .case-role strong { color: var(--ink); }
+  .case-actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.15rem; }
+  figure { margin: 0 0 2rem; }
+  figure img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 12px; }
+  figcaption { margin-top: .45rem; color: var(--muted); font-size: .8rem; }
+  .glass-case .case-workflow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65rem; padding: 0; list-style-position: inside; }
+  .glass-case .case-workflow li { margin: 0; padding: .85rem; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
+  .case-workflow li::marker { color: var(--green); font-weight: 700; }
+  .case-related { margin-top: 2rem; border-top: 1px solid var(--border); }
+  .case-related a { display: inline-flex; align-items: center; gap: .35rem; margin: 0 1rem .5rem 0; }
+  @media (max-width: 600px) { .glass-case .case-workflow { grid-template-columns: 1fr; } }
+</style>
