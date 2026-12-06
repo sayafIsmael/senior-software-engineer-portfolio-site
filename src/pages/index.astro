@@ -21,6 +21,7 @@ import { principles, projects } from '../data/engineering';
           <div class="hero-identity-text">
             <h1 id="hero-name" class="hero-name">{site.name}</h1>
             <p class="eyebrow hero-eyebrow"><span class="eyebrow-mark"></span>{site.role}</p>
+            <p class="hero-product-credit">Contributed to Glass’s <a href="https://www.globenewswire.com/fr/news-release/2026/07/27/3333707/0/en/glass-launches-award-winning-master-catalog-bringing-ai-to-one-of-government-procurement-s-biggest-blind-spots.html">award-winning Master Catalog</a>.</p>
             <div class="hero-exp-line">
               <span class="hero-exp-pill" title="10+ Years of Professional Software Engineering Experience">
                 <span class="hero-exp-pulse" aria-hidden="true"></span>
@@ -224,6 +225,8 @@ import { principles, projects } from '../data/engineering';
 </BaseLayout>
 
 <style>
+  .hero-product-credit { margin: .3rem 0 .5rem; color: var(--muted); font-size: .82rem; line-height: 1.45; }
+  .hero-product-credit a { color: var(--green); font-weight: 650; text-underline-offset: .2em; }
   .bajutech-work > h3 { margin: 0 0 .85rem; font-size: 1.55rem; }
   .bajutech-company { display: inline-flex; align-items: center; gap: .4rem; color: var(--ink); text-decoration: none; }
   .bajutech-company:hover { color: var(--green); }
