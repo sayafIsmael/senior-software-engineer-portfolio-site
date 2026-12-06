@@ -55,8 +55,8 @@ for (let day = 1; day <= daysInMonth; day++) {
 }
 ---
 {variant === 'inline' ? (
-  <a class:list={['button', 'button--primary', 'booking-cta', className]} href={hasUrl ? url : '#book'} target={hasUrl ? '_blank' : undefined} rel={hasUrl ? 'noopener noreferrer' : undefined}>
-    <Icon name="calendar" size={17} /> {site.booking.label}
+  <a class:list={['button', 'button--primary', 'button--compact', 'booking-cta', className]} href={hasUrl ? url : '#book'} target={hasUrl ? '_blank' : undefined} rel={hasUrl ? 'noopener noreferrer' : undefined}>
+    <Icon name="calendar" size={16} /> {site.booking.label}
   </a>
 ) : variant === 'compact' ? (
   <div class:list={['booking-compact', className]}>

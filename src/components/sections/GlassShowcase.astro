@@ -22,9 +22,8 @@ import { glassCompany, glassProjects, glassProjectPath } from '../../data/glass'
           <p class="eyebrow">{project.category}</p>
           <h4><a href={glassProjectPath(project.slug)}>{project.name}</a></h4>
           <p class="glass-ownership">{project.role}</p>
-          <p class="glass-summary">{project.summary}</p>
           <p class="glass-proof"><Icon name="check-circle" size={15} /> {project.proof}</p>
-          <a class="button button--primary glass-details" href={glassProjectPath(project.slug)} aria-label={'View details for ' + project.name}><Icon name="eye" size={16} /> View details</a>
+          <a class="button button--primary button--compact glass-details" href={glassProjectPath(project.slug)} aria-label={'View details for ' + project.name}><Icon name="eye" size={16} /> View details</a>
         </div>
       </article>
     ))}
@@ -40,7 +39,7 @@ import { glassCompany, glassProjects, glassProjectPath } from '../../data/glass'
   .glass-company { color: inherit; text-decoration: none; }
   .glass-company:hover { color: var(--green); }
   .glass-role { margin: .35rem 0 0; color: var(--ink); font-size: .85rem; font-weight: 700; }
-  .glass-role span, .glass-description, .glass-summary { color: var(--muted); font-weight: 400; }
+  .glass-role span, .glass-description { color: var(--muted); font-weight: 400; }
   .glass-description { margin: .35rem 0 0; font-size: .88rem; }
   .company-link { display: inline-flex; align-items: center; gap: .35rem; font-size: .82rem; font-weight: 700; color: var(--green); }
   .glass-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; }
@@ -56,10 +55,9 @@ import { glassCompany, glassProjects, glassProjectPath } from '../../data/glass'
   .glass-copy h4 a { color: inherit; text-decoration: none; }
   .glass-copy h4 a:hover { color: var(--green); text-decoration: underline; }
   .glass-ownership { margin: .55rem 0 .35rem; font-weight: 700; color: var(--ink); font-size: .88rem; }
-  .glass-summary { margin: 0 0 .65rem; line-height: 1.55; font-size: .9rem; }
   .glass-proof { display: flex; align-items: center; gap: .4rem; margin: 0 0 1rem; color: var(--green); font-size: .8rem; font-weight: 650; }
   .glass-proof :global(svg) { flex: none; }
-  .glass-details { margin-top: auto; gap: .4rem; }
+  .glass-details { margin-top: auto; }
   .featured .glass-details { margin-top: 0; }
   @media (max-width: 700px) {
     .glass-grid, .featured { grid-template-columns: minmax(0, 1fr); }

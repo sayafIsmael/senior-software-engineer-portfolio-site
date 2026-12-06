@@ -179,15 +179,7 @@ p, h1, h2, h3 { margin-top: 0; }
 .site-nav > a { color: var(--nav-link); text-decoration: none; font-size: .9rem; font-weight: 500; letter-spacing: 0; transition: color .18s ease; }
 .site-nav > a:hover { color: var(--green); }
 .site-nav .nav-booking.button {
-  min-height: 36px;
-  padding: 0 14px;
-  font-size: .8125rem;
-  font-weight: 600;
-  letter-spacing: .01em;
-  border-radius: 8px;
   color: var(--button-ink) !important;
-  background: var(--green);
-  gap: 7px;
 }
 .site-nav .nav-booking.button:hover {
   color: var(--button-ink) !important;
@@ -237,6 +229,9 @@ h3 { font-family: var(--font-stabil-grotesk); letter-spacing: -.015em; line-heig
   background: transparent; color: var(--ink); border: 1px solid var(--border-strong);
 }
 .button--ghost:hover { background: var(--surface-hover); border-color: var(--green); color: var(--ink); }
+.button.button--compact { min-height: 32px; padding: 5px 9px; gap: 5px; border: 1px solid; border-radius: 5px; font-size: .75rem; font-weight: 700; letter-spacing: 0; }
+.button--compact.button--primary { border-color: var(--green); box-shadow: none; }
+.button--compact.button--ghost { border-color: var(--border-strong); }
 
 /* Hero — identity row, then tagline */
 .hero {

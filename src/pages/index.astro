@@ -34,7 +34,7 @@ import { principles, projects } from '../data/engineering';
         <p class="hero-intro">{site.intro}</p>
         <div class="hero-actions">
           <CalendlyBooking variant="inline" />
-          <a class="button button--ghost" href="#work">Explore work <Icon name="arrow-up-right" size={17}/></a>
+          <a class="button button--ghost button--compact" href="#work">Explore work <Icon name="arrow-up-right" size={16}/></a>
           <a class="text-link text-link--neutral" href="#approach">How I work <Icon name="arrow-down" size={16}/></a>
         </div>
       </div>
@@ -119,14 +119,13 @@ import { principles, projects } from '../data/engineering';
       <section class="bajutech-work" aria-labelledby="bajutech-work-title">
         <h3 id="bajutech-work-title"><a class="bajutech-company" href="https://bajutech.com/" target="_blank" rel="noopener noreferrer">BajuTech <Icon name="arrow-up-right" size={16} /></a></h3>
         <div class="project-list">
-          {projects.map(({ title, category, description, href, diagram }) => (
+          {projects.map(({ title, category, href, diagram }) => (
             <article class="project-row">
               <ProductShowcase kind={diagram} detailsHref={href}>
                 <header class="bajutech-copy">
                   <p class="eyebrow">{category}</p>
                   <h4><a href={href}>{title}</a></h4>
                   <p class="bajutech-ownership"><Icon name="check-circle" size={15} /> Designed and built end to end</p>
-                  <p class="bajutech-summary">{description}</p>
                 </header>
               </ProductShowcase>
             </article>
@@ -237,5 +236,4 @@ import { principles, projects } from '../data/engineering';
   .bajutech-copy h4 a:hover { color: var(--green); text-decoration: underline; }
   .bajutech-ownership { display: flex; align-items: center; gap: .4rem; margin: .55rem 0 .4rem; color: var(--green); font-size: .85rem; font-weight: 650; }
   .bajutech-ownership :global(svg) { flex: none; }
-  .bajutech-summary { margin: 0; color: var(--muted); line-height: 1.55; font-size: .9rem; }
 </style>

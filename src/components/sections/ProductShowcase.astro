@@ -55,7 +55,7 @@ const features = commerce ? [
   <footer class="showcase-footer">
     <div class="showcase-actions">
       <a
-        class="view-live"
+        class="button button--primary button--compact view-live"
         href={detailsHref ?? target}
         target={detailsHref ? undefined : "_blank"}
         rel={detailsHref ? undefined : "noopener noreferrer"}
@@ -94,8 +94,6 @@ const features = commerce ? [
   .feature-list p { margin: 2px 0 0; color: var(--muted); font-size: .72rem; line-height: 1.4; }
   .feature-list li strong { display: block; line-height: 1.25; }
   .showcase-actions { display: flex; align-items: center; gap: 6px; }
-  .view-live { display: inline-flex; align-items: center; gap: 5px; padding: 5px 9px; border: 1px solid; border-radius: 5px; font-size: .75rem; text-decoration: none; min-height: 32px; border-color: var(--green); background: var(--green); color: var(--button-ink); font-weight: 700; }
-  .view-live:hover { background: var(--dark-green); color: var(--button-ink); }
   .portfolio-product-window { display: grid; grid-template-rows: auto 1fr; min-width: 0; border: 1px solid #d9e6ef; border-radius: 4px; background: #fff; box-shadow: 0 8px 18px #23486c16; }
   .portfolio-window-bar { display: flex; gap: .28rem; padding: .47rem; border-bottom: 1px solid #e8edf2; }
   .portfolio-window-bar i { width: .38rem; height: .38rem; border-radius: 50%; background: #fa5555; }
