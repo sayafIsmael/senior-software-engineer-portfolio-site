@@ -1,6 +1,12 @@
 ---
 import Icon from '../ui/Icon.astro';
+import WorkCard from '../ui/WorkCard.astro';
 import { glassCompany, glassProjects, glassProjectPath } from '../../data/glass';
+const blurbs: Record<string, string> = {
+  sahuayo: 'Municipal procurement portal, built end to end.',
+  'glass-pay': 'Bulk payouts, used by Iowa State University.',
+  'g-commerce': 'GSA-awarded government marketplace.',
+};
 ---
 <section id="glass-work" class="glass-work" aria-labelledby="glass-title">
   <header class="glass-header">
@@ -12,20 +18,9 @@ import { glassCompany, glassProjects, glassProjectPath } from '../../data/glass'
     </div>
     <a class="company-link" href={glassCompany} target="_blank" rel="noopener noreferrer">Company profile <Icon name="arrow-up-right" size={15} /></a>
   </header>
-  <div class="glass-grid">
-    {glassProjects.map((project, index) => (
-      <article class:list={['glass-project', { featured: index === 0 }]}>
-        <a class="glass-preview" href={glassProjectPath(project.slug)} tabindex="-1" aria-hidden="true">
-          <img src={project.image} alt="" loading="lazy" decoding="async" width="1280" height="800" />
-        </a>
-        <div class="glass-copy">
-          <p class="eyebrow">{project.category}</p>
-          <h4><a href={glassProjectPath(project.slug)}>{project.name}</a></h4>
-          <p class="glass-ownership">{project.role}</p>
-          <p class="glass-proof"><Icon name="check-circle" size={15} /> {project.proof}</p>
-          <a class="button button--primary button--compact glass-details" href={glassProjectPath(project.slug)} aria-label={'View details for ' + project.name}><Icon name="eye" size={16} /> View details</a>
-        </div>
-      </article>
+  <div class="work-grid">
+    {glassProjects.map((project) => (
+      <WorkCard href={glassProjectPath(project.slug)} image={project.image} alt={project.alt} eyebrow={project.category} title={project.name} blurb={blurbs[project.slug] ?? project.summary} />
     ))}
   </div>
 </section>
@@ -42,25 +37,7 @@ import { glassCompany, glassProjects, glassProjectPath } from '../../data/glass'
   .glass-role span, .glass-description { color: var(--muted); font-weight: 400; }
   .glass-description { margin: .35rem 0 0; font-size: .88rem; }
   .company-link { display: inline-flex; align-items: center; gap: .35rem; font-size: .82rem; font-weight: 700; color: var(--green); }
-  .glass-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; }
-  .glass-project { min-width: 0; display: grid; grid-template-rows: auto 1fr; overflow: hidden; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); box-shadow: var(--shadow); }
-  .featured { grid-column: 1 / -1; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); grid-template-rows: auto; }
-  .glass-preview { min-width: 0; display: block; overflow: hidden; aspect-ratio: 16 / 10; background: var(--surface-low); }
-  .glass-preview img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
-  .glass-project:not(.featured) .glass-preview { aspect-ratio: 16 / 9; }
-  .glass-copy { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(.9rem, 2.4vw, 1.65rem); }
-  .featured .glass-copy { justify-content: center; }
-  .glass-copy .eyebrow { margin: 0 0 .5rem; }
-  .glass-copy h4 { font-size: clamp(1.4rem, 2.4vw, 2rem); }
-  .glass-copy h4 a { color: inherit; text-decoration: none; }
-  .glass-copy h4 a:hover { color: var(--green); text-decoration: underline; }
-  .glass-ownership { margin: .55rem 0 .35rem; font-weight: 700; color: var(--ink); font-size: .88rem; }
-  .glass-proof { display: flex; align-items: center; gap: .4rem; margin: 0 0 1rem; color: var(--green); font-size: .8rem; font-weight: 650; }
-  .glass-proof :global(svg) { flex: none; }
-  .glass-details { margin-top: auto; }
-  .featured .glass-details { margin-top: 0; }
   @media (max-width: 700px) {
-    .glass-grid, .featured { grid-template-columns: minmax(0, 1fr); }
     .glass-header { grid-template-columns: auto minmax(0, 1fr); }
     .company-link { grid-column: 2; }
   }

@@ -1,0 +1,16 @@
+---
+import Icon from './Icon.astro';
+interface Props { href: string; image: string; alt?: string; eyebrow: string; title: string; blurb: string; external?: boolean; }
+const { href, image, alt = '', eyebrow, title, blurb, external = false } = Astro.props;
+---
+<a class="work-card" href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined} aria-label={`${title}. ${blurb}`} data-reveal>
+  <span class="work-preview">
+    <img src={image} alt={alt} loading="lazy" decoding="async" width="1600" height="1000" />
+    <span class="work-go" aria-hidden="true"><Icon name="arrow-up-right" size={18} /></span>
+  </span>
+  <span class="work-copy">
+    <span class="work-eyebrow">{eyebrow}</span>
+    <span class="work-title">{title}</span>
+    <span class="work-line">{blurb}</span>
+  </span>
+</a>

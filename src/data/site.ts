@@ -11,6 +11,21 @@ export const site = {
     label: '+880-1332106696',
     href: 'tel:+8801332106696',
   },
+  whatsapp: {
+    number: '+8801332106696',
+    display: '+880 1332-106696',
+    label: 'Chat on WhatsApp',
+    message: 'Hi Abu, I found your portfolio and would like to discuss a project.',
+    href: 'https://wa.me/8801332106696?text=' + encodeURIComponent('Hi Abu, I found your portfolio and would like to discuss a project.'),
+  },
+  govtId: {
+    image: '/images/govt-freelancer-id.webp',
+    upworkImage: '/images/upwork-profile-card.webp',
+    issuer: 'ICT Division, Government of Bangladesh',
+    program: 'Digital Bangladesh · Freelancers Bangladesh',
+    issueYear: 'May 2022',
+    title: 'Full Stack Software Engineer',
+  },
   avatar: {
     src: '/images/portfolio-avatar.png',
     alt: 'Portrait of Abu Sayaf, Senior Software Engineer',
@@ -25,19 +40,33 @@ export const site = {
     linkedin: 'https://www.linkedin.com/in/abu-sayaf-a92136174/', // e.g. https://www.linkedin.com/in/your-handle/
     upwork: 'https://www.upwork.com/freelancers/~016c0b856d16bae9fa', // paste your real Upwork profile URL
     youtube: 'https://www.youtube.com/@abusayaf365', // paste your real YouTube channel URL
-    calendly: 'https://calendly.com/sayaf',
     automation: 'https://inbox.bajutech.com/',
     ecommerce: 'https://commerce.bajutech.com/',
   },
-  booking: {
-    label: 'Book a meeting',
-    duration: '30 min',
-    blurb: 'Architecture review, discovery call, or collaboration kickoff.',
-  },
+  cv: { href: '/Abu_Sayaf_CV_2026.pdf', filename: 'Abu_Sayaf_CV_2026.pdf', label: 'Download CV' },
   upwork: {
-    formerlyTopRated: true,
-    totalEarned: '$40k+', // supplied by the portfolio owner
+    topRated: true,
+    totalEarned: '$40K+',
+    jobSuccess: 100,
+    totalJobs: 22,
+    totalHours: '2,394',
+    hourlyRate: '$25–30',
+    displayName: 'Abu S.',
+    headline: 'Full-Stack Software Engineer | System Design | Cloud Architecture & Applied AI',
+    title: 'Full-Stack Software Engineer (Top-Rated)',
+    skillCertification: 'Software Engineering',
+    location: 'Dhaka, Bangladesh',
+    rating: 5,
+    blurb: 'I\u2019m a top rated and high earning Full Stack Software Engineer on Upwork with numerous 5-star reviews, including overly positive feedback.',
   },
+  reviews: [
+    { quote: 'Abu was a pleasure to work with and got the job done in a timely manner. Very much appreciated and wouldn\u2019t hesitate to hire him again for future projects.', name: 'Marlon Mckenzie', role: 'Project Manager', avatar: '/images/clients/marlon-mckenzie.webp' },
+    { quote: 'Excellent Freelancer. Would hire again and again.', name: 'Kam Watson', role: 'CEO', avatar: '/images/clients/kam-watson-1.webp' },
+    { quote: 'Sayaf is a highly skilled React/JavaScript developer. He was very accommodating to my development request. It was a pleasure working with him, and I highly recommend his services to others.', name: 'Kam Watson', role: 'CEO', avatar: '/images/clients/kam-watson-2.webp' },
+    { quote: 'Extremely talented and research oriented. Abu helped proficiently with a lot of the technology queries and timely completion of deliverables. Plus, he\u2019s great to chat with!', name: 'Mofeez Khalid', role: 'Founder', avatar: '/images/clients/mofeez-khalid.webp' },
+    { quote: 'Sayaf is an exceptionally skilled developer, delivering top-notch results with precision and efficiency \u2014 a true asset to any project.', name: 'Josh Eason', role: 'CTO', avatar: '/images/clients/josh-eason.webp' },
+    { quote: 'Very good freelancer. I would recommend.', name: 'Garvan C Smyth', role: 'CEO', avatar: '/images/clients/garvan-smyth.webp' },
+  ],
   showVideos: false, // Set to true whenever ready to show engineering videos section
   showNotes: false, // Set to true whenever ready to show engineering notes section
   videos: [

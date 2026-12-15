@@ -34,6 +34,25 @@ export const process = [
 ] as const;
 
 export const projects = [
-  { title: 'BajuTech Commerce', category: 'E-commerce and merchant operations', description: 'A platform for launching branded storefronts and managing products, inventory, orders, payments, and courier delivery from one workspace.', href: '/work/commerce-platform/', diagram: 'commerce' },
-  { title: 'BajuTech Inbox', category: 'AI customer service and automation', description: 'A shared inbox for Messenger, Instagram, and WhatsApp. It helps merchants answer product questions, check stock, capture orders, and hand conversations to staff.', href: '/work/automation-system/', diagram: 'automation' },
+  {
+    title: 'BajuTech Commerce', blurb: 'Storefronts, orders, payments & couriers.', category: 'E-commerce and merchant operations',
+    description: 'A platform for launching branded storefronts and managing products, inventory, orders, payments, and courier delivery from one workspace.',
+    
+    image: '/images/bajutech/commerce.webp', alt: 'BajuTech Commerce dashboard showing orders, sales and top selling products',
+    href: '/work/commerce-platform/', cta: 'View details', external: false, diagram: 'commerce',
+  },
+  {
+    title: 'BajuTech Inbox', blurb: 'AI-powered shared customer inbox.', category: 'AI customer service and automation',
+    description: 'A shared inbox for Messenger, Instagram, and WhatsApp. It helps merchants answer product questions, check stock, capture orders, and hand conversations to staff.',
+    
+    image: '/images/bajutech/inbox.webp', alt: 'BajuTech Inbox conversation with an AI reply and product card',
+    href: '/work/automation-system/', cta: 'View details', external: false, diagram: 'automation',
+  },
+  {
+    title: 'BajuTech Corporate Website', blurb: 'Bilingual company site with AI demo.', category: 'Corporate landing page',
+    description: 'The bilingual (English and Bangla) company site for BajuTech: product storytelling, an interactive AI demo, services, pricing, and a clear path to contact.',
+    
+    image: '/images/bajutech/corporate.webp', alt: 'BajuTech corporate landing page hero: Sell everywhere. Run smarter with AI',
+    href: 'https://bajutech.com/', cta: 'View live', external: true, diagram: 'corporate',
+  },
 ] as const;

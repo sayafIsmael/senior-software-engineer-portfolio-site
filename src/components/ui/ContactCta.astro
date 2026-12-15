@@ -1,0 +1,21 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../../data/site';
+const { whatsapp: wa, phone, cv, links } = site;
+---
+<div id="whatsapp" class="cta-card">
+  <div class="cta-copy">
+    <p class="cta-kicker"><span class="cta-dot" aria-hidden="true"></span> Open to new projects</p>
+    <h3>Let&rsquo;s talk about your project</h3>
+    <p>Message me directly. Tell me what you&rsquo;re building and I will reply personally.</p>
+  </div>
+  <div class="cta-actions">
+    <a class="button button--whatsapp cta-main" href={wa.href} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" size={20} /> {wa.label} <Icon name="arrow-up-right" size={15} /></a>
+    <div class="cta-secondary">
+      <a class="button button--ghost" href={`mailto:${links.email}`}><Icon name="mail" size={17} /> Email me</a>
+      <a class="button button--ghost" href={phone.href}><Icon name="phone" size={17} /> Call</a>
+      <a class="button button--ghost" href={cv.href} download={cv.filename}><Icon name="download" size={17} /> {cv.label}</a>
+    </div>
+    <p class="cta-number">{wa.display} · WhatsApp</p>
+  </div>
+</div>

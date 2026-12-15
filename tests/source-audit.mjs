@@ -26,7 +26,9 @@ const required = [
 for (const file of required) {
   if (!fs.existsSync(path.join(root, file))) throw new Error(`Missing: ${file}`);
 }
-const home = read('src/pages/index.astro');
+// Homepage sections may live in components (e.g. UpworkProfile, GovtCredential), so audit them together.
+const sectionDir = path.join(root, 'src/components/sections');
+const home = [read('src/pages/index.astro'), ...fs.readdirSync(sectionDir).filter((f) => f.endsWith('.astro')).map((f) => read('src/components/sections/' + f))].join('\n');
 const layout = read('src/layouts/BaseLayout.astro');
 const script = read('src/scripts/main.ts');
 const icons = read('public/icons.svg');

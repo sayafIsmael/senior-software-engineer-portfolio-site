@@ -1,0 +1,20 @@
+---
+import Icon from '../ui/Icon.astro';
+import WorkCard from '../ui/WorkCard.astro';
+import { projects } from '../../data/engineering';
+---
+<section class="bajutech-work" aria-labelledby="bajutech-work-title">
+  <h3 id="bajutech-work-title"><a class="bajutech-company" href="https://bajutech.com/" target="_blank" rel="noopener noreferrer">BajuTech <Icon name="arrow-up-right" size={16} /></a></h3>
+  <div class="work-grid">
+    {projects.map((p) => (
+      <WorkCard href={p.href} image={p.image} alt={p.alt} eyebrow={p.category} title={p.title} blurb={p.blurb} external={p.external} />
+    ))}
+  </div>
+</section>
+
+<style>
+  .bajutech-work { margin-top: clamp(1.6rem, 4vw, 3rem); }
+  .bajutech-work > h3 { margin: 0 0 .85rem; font-size: 1.55rem; }
+  .bajutech-company { display: inline-flex; align-items: center; gap: .4rem; color: var(--ink); text-decoration: none; }
+  .bajutech-company:hover { color: var(--green); }
+</style>

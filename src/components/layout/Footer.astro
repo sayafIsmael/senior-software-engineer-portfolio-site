@@ -1,7 +1,8 @@
 ---
 import { site } from '../../data/site';
+import Icon from '../ui/Icon.astro';
 import SocialLink from '../ui/SocialLink.astro';
-import CalendlyBooking from '../ui/CalendlyBooking.astro';
+import ContactCta from '../ui/ContactCta.astro';
 ---
 <footer id="contact" class="footer container section-rule">
   <div class="footer-top">
@@ -9,13 +10,9 @@ import CalendlyBooking from '../ui/CalendlyBooking.astro';
       <p class="eyebrow"><span class="eyebrow-mark"></span> Let's talk</p>
       <h2>Have a difficult system to build?</h2>
     </div>
-
-    <div class="footer-actions">
-      <CalendlyBooking variant="compact" />
-    </div>
   </div>
 
-  <CalendlyBooking variant="panel" class="footer-booking" />
+  <ContactCta />
 
   <div class="social-list" aria-label="Professional profiles">
     <SocialLink label="Email" icon="mail" href={site.links.email}/>
@@ -26,3 +23,4 @@ import CalendlyBooking from '../ui/CalendlyBooking.astro';
   </div>
   <div class="footer-bottom"><span>© {new Date().getFullYear()} Abu Sayaf</span><span>Designed with intention. Built to be fast.</span><a href="#top">Back to top ↑</a></div>
 </footer>
+<a class="wa-fab" href={site.whatsapp.href} target="_blank" rel="noopener noreferrer" aria-label={`Chat on WhatsApp at ${site.whatsapp.display}`}><Icon name="whatsapp" size={24} /><span>WhatsApp</span></a>

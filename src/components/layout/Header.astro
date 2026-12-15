@@ -1,12 +1,12 @@
 ---
 import Icon from '../ui/Icon.astro';
-import CalendlyBooking from '../ui/CalendlyBooking.astro';
+import WhatsAppContact from '../ui/WhatsAppContact.astro';
 import { site } from '../../data/site';
 
 const links = [
   { href: '/#work', label: 'Work' },
   { href: '/#approach', label: 'Approach' },
-  { href: '/#book', label: 'Book' },
+  { href: '/#credentials', label: 'Credentials' },
   { href: '/#contact', label: 'Contact' },
 ];
 ---
@@ -23,7 +23,7 @@ const links = [
     </button>
     <nav id="main-navigation" class="site-nav" aria-label="Primary navigation" data-main-nav>
       {links.map(({ href, label }) => <a href={href}>{label}</a>)}
-      <CalendlyBooking variant="inline" class="nav-booking" />
+      <WhatsAppContact variant="inline" class="nav-whatsapp" />
       <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to light mode">
         <Icon name="sun" size={18} class="theme-icon theme-icon--sun" />
         <Icon name="moon" size={18} class="theme-icon theme-icon--moon" />

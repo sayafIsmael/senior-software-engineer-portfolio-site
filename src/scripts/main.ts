@@ -164,134 +164,6 @@ function initOrbit(hero: HTMLElement): void {
   start();
 }
 
-function openCalendly(url: string): void {
-  const existing = document.querySelector<HTMLScriptElement>('script[data-calendly-widget]');
-  const launch = (): void => {
-    const calendly = (window as Window & { Calendly?: { initPopupWidget: (opts: { url: string }) => void } }).Calendly;
-    if (calendly?.initPopupWidget) {
-      calendly.initPopupWidget({ url });
-      return;
-    }
-    window.open(url, '_blank', 'noopener,noreferrer');
-  };
-
-  if (existing) {
-    launch();
-    return;
-  }
-
-  if (!document.querySelector('link[data-calendly-css]')) {
-    const link = document.createElement('link');
-    link.rel = 'stylesheet';
-    link.href = 'https://assets.calendly.com/assets/external/widget.css';
-    link.setAttribute('data-calendly-css', 'true');
-    document.head.appendChild(link);
-  }
-
-  const script = document.createElement('script');
-  script.src = 'https://assets.calendly.com/assets/external/widget.js';
-  script.async = true;
-  script.setAttribute('data-calendly-widget', 'true');
-  script.onload = launch;
-  script.onerror = () => window.open(url, '_blank', 'noopener,noreferrer');
-  document.body.appendChild(script);
-}
-
-function initCalendly(): void {
-  document.querySelectorAll<HTMLAnchorElement>('[data-calendly-link]').forEach((link) => {
-    link.addEventListener('click', (event) => {
-      const url = link.href;
-      if (!url.startsWith('https://')) return;
-      event.preventDefault();
-      openCalendly(url);
-    });
-  });
-
-  const embeds = document.querySelectorAll<HTMLIFrameElement>('[data-calendly-embed]');
-  const syncEmbedTheme = (): void => {
-    const theme = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
-    embeds.forEach((frame) => {
-      try {
-        const current = new URL(frame.src);
-        if (theme === 'dark') {
-          current.searchParams.set('background_color', '0e1410');
-          current.searchParams.set('text_color', 'e8efe6');
-          current.searchParams.set('primary_color', '3c9650');
-        } else {
-          current.searchParams.set('background_color', 'f4f7f1');
-          current.searchParams.set('text_color', '181e1a');
-          current.searchParams.set('primary_color', '1c6d2e');
-        }
-        frame.src = current.toString();
-      } catch {
-        /* ignore */
-      }
-    });
-  };
-
-  document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
-    button.addEventListener('click', () => window.setTimeout(syncEmbedTheme, 0));
-  });
-}
-
-function initDynamicCalendar(): void {
-  const container = document.querySelector<HTMLElement>('[data-dynamic-calendar]');
-  if (!container) return;
-  const calendlyUrl = container.dataset.calendlyUrl || 'https://calendly.com/sayaf';
-  const monthLabel = container.querySelector<HTMLElement>('[data-cal-month-label]');
-  const grid = container.querySelector<HTMLElement>('[data-cal-grid]');
-  if (!grid) return;
-
-  const now = new Date();
-  const year = now.getFullYear();
-  const month = now.getMonth();
-  const today = now.getDate();
-
-  const fullMonthNames = [
-    'January', 'February', 'March', 'April', 'May', 'June',
-    'July', 'August', 'September', 'October', 'November', 'December'
-  ];
-
-  if (monthLabel) {
-    monthLabel.textContent = `${fullMonthNames[month]} ${year}`;
-  }
-
-  const firstDay = new Date(year, month, 1).getDay();
-  const totalDays = new Date(year, month + 1, 0).getDate();
-
-  grid.innerHTML = '';
-
-  for (let i = 0; i < firstDay; i++) {
-    const blank = document.createElement('span');
-    blank.className = 'month-cal-day is-blank';
-    blank.setAttribute('aria-hidden', 'true');
-    grid.appendChild(blank);
-  }
-
-  for (let d = 1; d <= totalDays; d++) {
-    const isPast = d < today;
-    const isToday = d === today;
-    const dateLabel = `${fullMonthNames[month]} ${d}, ${year}`;
-
-    if (isPast) {
-      const span = document.createElement('span');
-      span.className = `month-cal-day is-past${isToday ? ' is-today' : ''}`;
-      span.title = `${dateLabel} (Past)`;
-      span.innerHTML = `<span class="cal-day-number">${d}</span>`;
-      grid.appendChild(span);
-    } else {
-      const a = document.createElement('a');
-      a.className = `month-cal-day is-active-day${isToday ? ' is-today' : ''}`;
-      a.href = calendlyUrl;
-      a.target = '_blank';
-      a.rel = 'noopener noreferrer';
-      a.title = `View available times for ${dateLabel} on Calendly`;
-      a.innerHTML = `<span class="cal-day-number">${d}</span>`;
-      grid.appendChild(a);
-    }
-  }
-}
-
 function initHeroEntrance(): void {
   const hero = document.querySelector('.hero');
   if (!hero || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -301,11 +173,46 @@ function initHeroEntrance(): void {
   requestAnimationFrame(() => document.documentElement.classList.add('is-ready'));
 }
 
+function initReveal(): void {
+  const items = document.querySelectorAll<HTMLElement>('[data-reveal]');
+  if (!items.length || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.documentElement.classList.add('reveal-ready');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) { entry.target.classList.add('is-visible'); io.unobserve(entry.target); }
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  items.forEach((el) => io.observe(el));
+}
+
+function initCounters(): void {
+  const els = document.querySelectorAll<HTMLElement>('[data-count]');
+  if (!els.length) return;
+  const fmt = (el: HTMLElement, v: number): string => `${el.dataset.prefix ?? ''}${Math.round(v).toLocaleString('en-US')}${el.dataset.suffix ?? ''}`;
+  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  els.forEach((el) => { el.textContent = fmt(el, 0); });
+  const run = (el: HTMLElement): void => {
+    const to = Number(el.dataset.count);
+    const start = performance.now();
+    const dur = 1700;
+    const tick = (now: number): void => {
+      const t = Math.min(1, (now - start) / dur);
+      el.textContent = fmt(el, to * (1 - Math.pow(1 - t, 3)));
+      if (t < 1) requestAnimationFrame(tick); else el.textContent = fmt(el, to);
+    };
+    requestAnimationFrame(tick);
+  };
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { run(e.target as HTMLElement); io.unobserve(e.target); } });
+  }, { threshold: 0.6 });
+  els.forEach((el) => io.observe(el));
+}
+
 function init(): void {
+  initCounters();
+  initReveal();
   initTheme();
   initHeroEntrance();
-  initCalendly();
-  initDynamicCalendar();
 
   const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
   const nav = document.querySelector<HTMLElement>('[data-main-nav]');
