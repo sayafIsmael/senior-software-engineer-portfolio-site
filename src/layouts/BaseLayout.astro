@@ -14,7 +14,7 @@ interface Props {
 }
 
 const {
-  title = `${site.name} — ${site.role} & System Architect | 10+ Years Experience`,
+  title = `${site.name} — ${site.role} | ${site.focus}`,
   description = site.description,
   type = 'website',
   image = '/images/og-cover.png',
@@ -38,13 +38,12 @@ const {
   ],
 } = Astro.props;
 
-// Determine environment site URL, falling back gracefully to standard production domain or relative URLs
-const publicUrl = (import.meta.env.PUBLIC_SITE_URL || 'https://abusayaf.com').replace(/\/$/, '');
+const publicUrl = Astro.site!.origin;
 const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
 const canonical = `${publicUrl}${pathname === '/' ? '' : pathname}/`;
 const ogImageUrl = image.startsWith('http') ? image : `${publicUrl}${image.startsWith('/') ? image : '/' + image}`;
 
-const sameAs = Object.values(site.links).filter((x) => /^https:\/\//.test(x));
+const sameAs = [site.links.github, site.links.linkedin, site.links.upwork, site.links.youtube];
 
 const schema = [
   {
@@ -59,6 +58,8 @@ const schema = [
     url: publicUrl,
     image: `${publicUrl}/images/portfolio-avatar.png`,
     email: `mailto:${site.links.email}`,
+    telephone: site.phone.label,
+    homeLocation: { '@type': 'Place', name: site.location },
     sameAs,
     knowsAbout: [
       'Software Architecture',
@@ -74,9 +75,9 @@ const schema = [
     ],
     worksFor: {
       '@type': 'Organization',
-      name: 'Independent Engineering & Architecture Consultant',
+      name: site.employer.name,
     },
-    alumniOf: 'Computer Science & Engineering',
+    alumniOf: { '@type': 'CollegeOrUniversity', name: site.education.school },
     knowsLanguage: ['en', 'bn'],
   },
   {

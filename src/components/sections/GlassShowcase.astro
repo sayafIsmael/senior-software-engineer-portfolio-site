@@ -3,7 +3,7 @@ import Icon from '../ui/Icon.astro';
 import WorkCard from '../ui/WorkCard.astro';
 import { glassCompany, glassProjects, glassProjectPath } from '../../data/glass';
 const blurbs: Record<string, string> = {
-  sahuayo: 'Municipal procurement portal, built end to end.',
+  sahuayo: 'Municipal procurement portal, built end to end and recognized with Mexico’s Premio ANAC.',
   'glass-pay': 'Bulk payouts, used by Iowa State University.',
   'g-commerce': 'GSA-awarded government marketplace.',
 };
@@ -13,7 +13,7 @@ const blurbs: Record<string, string> = {
     <img class="glass-logo" src="/images/glass/logo.webp" width="56" height="56" alt="" />
     <div>
       <h3 id="glass-title"><a class="glass-company" href={glassCompany} target="_blank" rel="noopener noreferrer">Glass</a></h3>
-      <p class="glass-role">Software Engineer (Fullstack) <span>· Feb 2025–Jul 2026 · Full-time · United States, Remote</span></p>
+      <p class="glass-role">Software Engineer (Full-Stack) <span>· Feb 2025 – Jul 2026 · Full-time · United States, Remote</span></p>
       <p class="glass-description">Silicon Valley GovTech startup building tools for public procurement and payments.</p>
     </div>
     <a class="company-link" href={glassCompany} target="_blank" rel="noopener noreferrer">Company profile <Icon name="arrow-up-right" size={15} /></a>
@@ -23,11 +23,16 @@ const blurbs: Record<string, string> = {
       <WorkCard href={glassProjectPath(project.slug)} image={project.image} alt={project.alt} eyebrow={project.category} title={project.name} blurb={blurbs[project.slug] ?? project.summary} />
     ))}
   </div>
+  <div class="glass-copy">
+    <h4>Glass Master Catalog</h4>
+    <p class="glass-description">I helped build AI-assisted data workflows with ASG Puerto Rico. The platform converted about 300,000 purchase order records into 110,318 validated catalog entries, cut processing time by 91.7%, and won the 2026 Smartest AI Buy Award.</p>
+  </div>
 </section>
 
 <style>
   .glass-work { margin-bottom: clamp(1.6rem, 4vw, 3rem); scroll-margin-top: 5rem; }
   .glass-header { display: grid; grid-template-columns: auto 1fr auto; align-items: start; gap: 1rem; padding: clamp(.9rem, 2.4vw, 1.5rem); background: var(--surface); border: 1px solid var(--border); border-radius: 12px; margin-bottom: .85rem; }
+  .glass-copy { margin-top: .85rem; padding: 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
   .glass-logo { border-radius: 10px; }
   .glass-header h3, .glass-copy h4 { color: var(--ink); margin: 0; letter-spacing: -.025em; line-height: 1.12; }
   .glass-header h3 { font-size: 1.55rem; }

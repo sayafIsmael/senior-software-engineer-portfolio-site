@@ -5,15 +5,24 @@
  */
 export const site = {
   name: 'Abu Sayaf',
-  role: 'Senior Software Engineer',
-  experienceYears: 10,
+  role: 'Forward Deployed Senior Software Engineer & Architect',
+  focus: 'Cloud & Applied AI',
+  experienceYears: '10+',
+  location: 'Dhaka, Bangladesh',
+  employer: { name: 'BajuTech', role: 'Founder & Software Architect', dates: 'Jul 2026 – Present' },
+  education: {
+    school: 'Bangladesh University of Business & Technology (BUBT)',
+    degree: 'B.Sc. Computer Science',
+    dates: 'Apr 2018 – Apr 2022',
+    cgpa: '3.94/4.00',
+  },
   phone: {
-    label: '+880-1332106696',
+    label: '+880 1332 106696',
     href: 'tel:+8801332106696',
   },
   whatsapp: {
     number: '+8801332106696',
-    display: '+880 1332-106696',
+    display: '+880 1332 106696',
     label: 'Chat on WhatsApp',
     message: 'Hi Abu, I found your portfolio and would like to discuss a project.',
     href: 'https://wa.me/8801332106696?text=' + encodeURIComponent('Hi Abu, I found your portfolio and would like to discuss a project.'),
@@ -28,12 +37,12 @@ export const site = {
   },
   avatar: {
     src: '/images/portfolio-avatar.png',
-    alt: 'Portrait of Abu Sayaf, Senior Software Engineer',
+    alt: 'Portrait of Abu Sayaf',
   },
   headline: 'I design architecture that turns complexity into scalable, secure, reliable products.',
-  intro: 'System design, product engineering, cloud delivery, cybersecurity, and AI-assisted execution — with clarity, judgment, and ownership.',
+  intro: 'I build web and mobile products across public procurement, payments, commerce SaaS, and applied AI. At BajuTech, I lead architecture and development for multi-tenant commerce and AI-powered customer service.',
   experienceStatement: 'Designing resilient, efficient, AI-integrated systems built to scale, stay secure, and perform in production.',
-  description: 'Abu Sayaf is a senior full-stack software engineer with 10 years of experience in software architecture, distributed systems, security-aware engineering, and production delivery.',
+  description: 'Abu Sayaf is a Forward Deployed Senior Software Engineer & Architect focused on cloud and applied AI. He founded BajuTech and leads engineering for its commerce and customer service platforms.',
   links: {
     email: 'abusayafcontact@gmail.com', // e.g. hello@your-domain.com
     github: 'https://github.com/sayafIsmael', // e.g. https://github.com/your-handle
@@ -55,7 +64,6 @@ export const site = {
     headline: 'Full-Stack Software Engineer | System Design | Cloud Architecture & Applied AI',
     title: 'Full-Stack Software Engineer (Top-Rated)',
     skillCertification: 'Software Engineering',
-    location: 'Dhaka, Bangladesh',
     rating: 5,
     blurb: 'I\u2019m a top rated and high earning Full Stack Software Engineer on Upwork with numerous 5-star reviews, including overly positive feedback.',
   },

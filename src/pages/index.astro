@@ -9,6 +9,7 @@ import BajuTechShowcase from '../components/sections/BajuTechShowcase.astro';
 
 import ClientReviews from '../components/sections/ClientReviews.astro';
 import GlassShowcase from '../components/sections/GlassShowcase.astro';
+import CareerProfile from '../components/sections/CareerProfile.astro';
 import { site, youtubeId } from '../data/site';
 import { principles } from '../data/engineering';
 ---
@@ -26,10 +27,10 @@ import { principles } from '../data/engineering';
             <p class="eyebrow hero-eyebrow"><span class="eyebrow-mark"></span>{site.role}</p>
             <p class="hero-product-credit">Significantly contributed to <a href="#glass-work">award-winning products at Glass</a>.</p>
             <div class="hero-exp-line">
-              <span class="hero-exp-pill" title="10+ Years of Professional Software Engineering Experience">
+              <span class="hero-exp-pill">
                 <span class="hero-exp-pulse" aria-hidden="true"></span>
                 <Icon name="award" size={13} />
-                <strong>10+ Years Experience</strong>
+                <strong>{site.experienceYears} Years Experience</strong>
               </span>
               <a class="hero-exp-pill hero-exp-pill--link" href="#upwork"><Icon name="award" size={13} /><strong>Top Rated on Upwork</strong></a>
               <a class="hero-exp-pill hero-exp-pill--link" href="#credentials"><Icon name="shield-check" size={13} /><strong>Govt. Certified Freelancer</strong></a>
@@ -37,6 +38,7 @@ import { principles } from '../data/engineering';
           </div>
         </div>
         <p class="hero-tagline">I design architecture that turns complexity into <span class="accent-text">scalable, secure, reliable</span> products.</p>
+        <p class="hero-intro">{site.focus} · {site.location}</p>
         <p class="hero-intro">{site.intro}</p>
         <div class="hero-actions">
           <WhatsAppContact variant="inline" />
@@ -127,6 +129,8 @@ import { principles } from '../data/engineering';
     </section>
 
     <AiSystemsShowcase />
+
+    <CareerProfile />
 
     <section id="approach" class="section section-rule" aria-labelledby="approach-title">
       <div class="section-heading"><div><p class="eyebrow"><span class="eyebrow-mark"></span> Engineering principles</p><h2 id="approach-title">How I engineer</h2></div><p class="section-side-note">Deliberate choices. Dependable delivery.</p></div>

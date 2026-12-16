@@ -1,0 +1,67 @@
+---
+import { site } from '../../data/site';
+
+const roles = [
+  { name: 'Upwork', role: 'Freelance Software Engineer (Full-Stack)', dates: 'Jan 2021 – Apr 2025', location: 'Remote', detail: 'Delivered web and mobile projects for international clients using React, Next.js, React Native, NestJS, and Node.js.', href: site.links.upwork },
+  { name: 'SmartBooking', role: 'Full Stack Web & Mobile App Developer', dates: 'Feb 2024 – Sep 2024', location: 'Remote', detail: 'Connected a React Native business travel app to backend services for accommodation and travel bookings.', href: undefined },
+  { name: 'Genex Digital', role: 'Frontend Developer', dates: 'Jan 2020 – Aug 2020', location: site.location, detail: 'Built API integrations, caching, and interactive tooling for an enterprise chatbot automation platform.', href: undefined },
+];
+
+const projects = [
+  { name: 'Gronthik', detail: 'Built online bookstore features for book discovery, author and publisher browsing, and ordering.', href: 'https://gronthik.com/' },
+  { name: 'JoBike', detail: 'Worked on bike discovery, QR unlock, digital wallet, and ride tracking for a React Native bicycle-sharing app, Feb–Sep 2019.', href: undefined },
+  { name: 'System Design Lab', detail: 'Built a read-heavy URL shortener in Go and Docker with load testing, live health views, and failure injection.', href: 'https://github.com/sayafIsmael/system-design-lab' },
+];
+
+const { education } = site;
+---
+<section id="experience" class="section section-rule" aria-labelledby="experience-title">
+  <div class="section-heading">
+    <h2 id="experience-title">Experience & education</h2>
+  </div>
+  <div class="career-grid">
+    <div>
+      <h3>Earlier roles</h3>
+      <ul>
+        {roles.map(({ name, role, dates, location, detail, href }) => (
+          <li>
+            <h4>{href ? <a href={href}>{name}</a> : name}</h4>
+            <p>{role}</p>
+            <p>{dates} · {location}</p>
+            <p>{detail}</p>
+          </li>
+        ))}
+      </ul>
+      <h3>Education</h3>
+      <h4>{education.school}</h4>
+      <p>{education.degree} · CGPA {education.cgpa}</p>
+      <p>{education.dates}</p>
+    </div>
+    <div>
+      <h3>More projects</h3>
+      <ul>
+        {projects.map(({ name, detail, href }) => (
+          <li>
+            <h4>{href ? <a href={href}>{name}</a> : name}</h4>
+            <p>{detail}</p>
+          </li>
+        ))}
+      </ul>
+      <h3>Technical skills</h3>
+      <p>TypeScript, JavaScript, Go, SQL, React, Next.js, React Native, Node.js, NestJS, and Hono</p>
+      <p>PostgreSQL, Redis, event-driven workers, multi-tenant SaaS, REST APIs, AWS, Cloudflare, Docker, and CI/CD</p>
+      <p>LLM integration, RAG, AI agents, CLIP/SigLIP visual search, and human handoff</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .career-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1rem; }
+  .career-grid > div { padding: clamp(1rem, 3vw, 1.5rem); border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+  h3, h4 { margin: 0; }
+  h3 { margin-bottom: .65rem; }
+  ul { list-style: none; margin: 0 0 1.25rem; padding: 0; }
+  li { padding: .65rem 0; border-bottom: 1px solid var(--border); }
+  p { margin: .25rem 0; color: var(--muted); }
+  a { color: var(--green); text-underline-offset: .2em; }
+</style>
