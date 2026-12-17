@@ -21,11 +21,11 @@ export const site = {
     href: 'tel:+8801332106696',
   },
   whatsapp: {
-    number: '+8801332106696',
-    display: '+880 1332 106696',
+    number: '+8801643038855',
+    display: '+880 1643 038855',
     label: 'Chat on WhatsApp',
     message: 'Hi Abu, I found your portfolio and would like to discuss a project.',
-    href: 'https://wa.me/8801332106696?text=' + encodeURIComponent('Hi Abu, I found your portfolio and would like to discuss a project.'),
+    href: 'https://wa.me/8801643038855?text=' + encodeURIComponent('Hi Abu, I found your portfolio and would like to discuss a project.'),
   },
   govtId: {
     image: '/images/govt-freelancer-id.webp',
