@@ -1,0 +1,18 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../../data/site';
+
+const video = site.promoVideo;
+---
+<dialog id="promo-video" class="promo-dialog" aria-labelledby="promo-video-title" data-promo-dialog>
+  <div class="promo-dialog-bar">
+    <h2 id="promo-video-title" class="promo-dialog-title"><Icon name="play" size={16} /> {video.title}</h2>
+    <button type="button" class="promo-dialog-close" aria-label="Close video" data-promo-close><Icon name="close" size={18} /></button>
+  </div>
+  <div class="promo-dialog-frame">
+    <video controls playsinline preload="none" poster={video.poster} width="1920" height="1080" data-promo-video>
+      <source src={video.src} type="video/mp4" />
+      <a href={video.src}>Download the intro video</a>
+    </video>
+  </div>
+</dialog>

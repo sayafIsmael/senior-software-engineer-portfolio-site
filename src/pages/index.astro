@@ -4,6 +4,7 @@ import AiSystemsShowcase from '../components/sections/AiSystemsShowcase.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/ui/Icon.astro';
 import WhatsAppContact from '../components/ui/WhatsAppContact.astro';
+import PromoVideoDialog from '../components/ui/PromoVideoDialog.astro';
 import GovtCredential from '../components/sections/GovtCredential.astro';
 import BajuTechShowcase from '../components/sections/BajuTechShowcase.astro';
 
@@ -21,6 +22,7 @@ import { principles } from '../data/engineering';
         <div class="hero-identity">
           <div class="hero-avatar">
             <img src={site.avatar.src} alt={site.avatar.alt} width="112" height="112" decoding="async" fetchpriority="high" />
+            <button type="button" class="promo-avatar-play" aria-label={`Play intro video (${site.promoVideo.duration})`} aria-haspopup="dialog" aria-controls="promo-video" data-promo-open><Icon name="play" size={13} /></button>
           </div>
           <div class="hero-identity-text">
             <h1 id="hero-name" class="hero-name">{site.name}</h1>
@@ -116,7 +118,17 @@ import { principles } from '../data/engineering';
           <button type="button" class="orbit-node orbit-node--left-bottom" data-orbit="security" aria-pressed="false"><Icon name="shield-check" size={14}/> Cybersecurity</button>
           <button type="button" class="orbit-node orbit-node--right-bottom" data-orbit="observability" aria-pressed="false"><Icon name="activity" size={14}/> Observability</button>
           <button type="button" class="orbit-node orbit-node--bottom" data-orbit="delivery" aria-pressed="false"><Icon name="trending-up" size={14}/> Delivery</button>
-          <div class="orbit-center" aria-hidden="true"><span class="orbit-center-ring"></span><Icon name="layers" size={26}/><strong>Architecture</strong></div>
+          <button type="button" class="promo-play" aria-label={`Play intro video (${site.promoVideo.duration})`} aria-haspopup="dialog" aria-controls="promo-video" data-promo-open>
+            <span class="promo-play-ripple" aria-hidden="true"></span>
+            <span class="promo-play-ripple" aria-hidden="true"></span>
+            <span class="promo-play-ripple" aria-hidden="true"></span>
+            <span class="promo-play-halo" aria-hidden="true"></span>
+            <span class="promo-play-disc" aria-hidden="true">
+              <img src={site.promoVideo.thumb} alt="" width="240" height="240" decoding="async" />
+              <span class="promo-play-glyph"><Icon name="play" size={18}/></span>
+            </span>
+            <span class="promo-play-label" aria-hidden="true"><span class="promo-play-live"></span>Watch intro <small>{site.promoVideo.duration}</small></span>
+          </button>
         </div>
         <p class="orbit-caption" data-orbit-caption aria-live="polite">I shape clear boundaries and trade-offs that hold under real production pressure.</p>
       </div>
@@ -201,6 +213,7 @@ import { principles } from '../data/engineering';
       </section>
     )}
   </div>
+  <PromoVideoDialog />
 </BaseLayout>
 
 <style>
