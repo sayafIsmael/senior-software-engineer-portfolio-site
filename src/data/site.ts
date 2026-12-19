@@ -56,7 +56,6 @@ export const site = {
   promoVideo: {
     src: '/assets/video/abu-sayaf-intro.mp4',
     poster: '/assets/video/abu-sayaf-intro-poster.webp',
-    thumb: '/assets/video/abu-sayaf-intro-thumb.webp',
     title: 'Abu Sayaf — portfolio intro',
     duration: '0:39',
   },

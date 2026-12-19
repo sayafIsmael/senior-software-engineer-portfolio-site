@@ -20,9 +20,19 @@ import { principles } from '../data/engineering';
     <section class="hero" aria-labelledby="hero-name">
       <div class="hero-copy">
         <div class="hero-identity">
-          <div class="hero-avatar">
-            <img src={site.avatar.src} alt={site.avatar.alt} width="112" height="112" decoding="async" fetchpriority="high" />
-            <button type="button" class="promo-avatar-play" aria-label={`Play intro video (${site.promoVideo.duration})`} aria-haspopup="dialog" aria-controls="promo-video" data-promo-open><Icon name="play" size={13} /></button>
+          <div class="hero-avatar-stack">
+            <div class="hero-avatar">
+              <img src={site.avatar.src} alt={site.avatar.alt} width="112" height="112" decoding="async" fetchpriority="high" />
+            </div>
+            <button type="button" class="promo-pill" aria-label={`Play intro video (${site.promoVideo.duration})`} aria-haspopup="dialog" aria-controls="promo-video" data-promo-open>
+              <span class="promo-pill-icon" aria-hidden="true">
+                <span class="promo-pill-ripple"></span>
+                <span class="promo-pill-ripple"></span>
+                <Icon name="play" size={11} />
+              </span>
+              <span class="promo-pill-text" aria-hidden="true">Watch intro</span>
+              <span class="promo-pill-time" aria-hidden="true">{site.promoVideo.duration}</span>
+            </button>
           </div>
           <div class="hero-identity-text">
             <h1 id="hero-name" class="hero-name">{site.name}</h1>
@@ -41,7 +51,6 @@ import { principles } from '../data/engineering';
         </div>
         <p class="hero-tagline">I design architecture that turns complexity into <span class="accent-text">scalable, secure, reliable</span> products.</p>
         <p class="hero-intro">{site.focus} · {site.location}</p>
-        <p class="hero-intro">{site.intro}</p>
         <div class="hero-actions">
           <WhatsAppContact variant="inline" />
           <a class="button button--ghost button--compact" href={site.cv.href} download={site.cv.filename}><Icon name="download" size={15} /> {site.cv.label}</a>
@@ -118,17 +127,7 @@ import { principles } from '../data/engineering';
           <button type="button" class="orbit-node orbit-node--left-bottom" data-orbit="security" aria-pressed="false"><Icon name="shield-check" size={14}/> Cybersecurity</button>
           <button type="button" class="orbit-node orbit-node--right-bottom" data-orbit="observability" aria-pressed="false"><Icon name="activity" size={14}/> Observability</button>
           <button type="button" class="orbit-node orbit-node--bottom" data-orbit="delivery" aria-pressed="false"><Icon name="trending-up" size={14}/> Delivery</button>
-          <button type="button" class="promo-play" aria-label={`Play intro video (${site.promoVideo.duration})`} aria-haspopup="dialog" aria-controls="promo-video" data-promo-open>
-            <span class="promo-play-ripple" aria-hidden="true"></span>
-            <span class="promo-play-ripple" aria-hidden="true"></span>
-            <span class="promo-play-ripple" aria-hidden="true"></span>
-            <span class="promo-play-halo" aria-hidden="true"></span>
-            <span class="promo-play-disc" aria-hidden="true">
-              <img src={site.promoVideo.thumb} alt="" width="240" height="240" decoding="async" />
-              <span class="promo-play-glyph"><Icon name="play" size={18}/></span>
-            </span>
-            <span class="promo-play-label" aria-hidden="true"><span class="promo-play-live"></span>Watch intro <small>{site.promoVideo.duration}</small></span>
-          </button>
+          <div class="orbit-center" aria-hidden="true"><span class="orbit-center-ring"></span><Icon name="layers" size={26}/><strong>Architecture</strong></div>
         </div>
         <p class="orbit-caption" data-orbit-caption aria-live="polite">I shape clear boundaries and trade-offs that hold under real production pressure.</p>
       </div>
