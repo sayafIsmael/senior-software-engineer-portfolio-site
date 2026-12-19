@@ -54,8 +54,17 @@ import { principles } from '../data/engineering';
             <span class="hero-play-wave" aria-hidden="true"></span>
             <span class="hero-play-wave" aria-hidden="true"></span>
             <span class="hero-play-wave" aria-hidden="true"></span>
-            <span class="hero-play-orbit" aria-hidden="true"></span>
-            <span class="hero-play-core" aria-hidden="true"><Icon name="play" size={22} /></span>
+            <span class="hero-play-outline" aria-hidden="true"></span>
+            <svg class="hero-play-triangle" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="hero-play-grad" x1="8" y1="6" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stop-color="#0a0f0c" />
+                  <stop offset=".45" stop-color="#14773a" />
+                  <stop offset="1" stop-color="#4be37f" />
+                </linearGradient>
+              </defs>
+              <path d="M14 8.5 40 24 14 39.5Z" fill="url(#hero-play-grad)" stroke="#b6ffc8" stroke-width="2.6" stroke-linejoin="round" />
+            </svg>
           </button>
         </div>
       </div>
