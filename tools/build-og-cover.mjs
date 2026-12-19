@@ -104,7 +104,7 @@ async function generateOgImage() {
       <g>
         <rect x="0" y="0" width="280" height="36" rx="18" fill="#142e1b" stroke="#22c55e" stroke-opacity="0.4" stroke-width="1.2" />
         <circle cx="18" cy="18" r="4.5" fill="#4ade80" />
-        <text x="32" y="23" class="badge-text">10+ YEARS EXPERIENCE</text>
+        <text x="32" y="23" class="badge-text">8+ YEARS EXPERIENCE</text>
       </g>
 
       <!-- Main Title -->

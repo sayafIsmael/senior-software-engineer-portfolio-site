@@ -7,7 +7,7 @@ export const site = {
   name: 'Abu Sayaf',
   role: 'Forward Deployed Senior Software Engineer & Architect',
   focus: 'Cloud & Applied AI',
-  experienceYears: '10+',
+  experienceYears: '8+',
   location: 'Dhaka, Bangladesh',
   employer: { name: 'BajuTech', role: 'Founder & Software Architect', dates: 'Jul 2026 – Present' },
   education: {
