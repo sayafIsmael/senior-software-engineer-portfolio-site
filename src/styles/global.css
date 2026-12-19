@@ -356,7 +356,8 @@ html.is-ready .hero-intro,
 html.is-ready .hero-actions {
   animation: hero-rise .7s cubic-bezier(.2,.7,.2,1) .22s both;
 }
-html.is-ready .hero-architecture {
+html.is-ready .hero-architecture,
+html.is-ready .hero-portrait {
   animation: hero-rise .75s cubic-bezier(.2,.7,.2,1) .36s both;
 }
 @keyframes hero-rise {
@@ -365,87 +366,146 @@ html.is-ready .hero-architecture {
 }
 
 
-/* Hero promo video — "Watch intro" pill under the avatar, opens a native <dialog> player */
-.hero-avatar-stack {
-  flex: 0 0 auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
+/* Hero portrait with the intro video play button over it */
+.hero-portrait {
+  align-self: end;
+  justify-self: end;
+  width: min(100%, 380px);
 }
-.promo-pill {
+.hero-portrait-stage {
   position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 4px 11px 4px 4px;
-  border-radius: 99px;
-  border: 1px solid color-mix(in srgb, var(--green) 55%, var(--border));
-  background:
-    linear-gradient(var(--surface), var(--surface)) padding-box,
-    linear-gradient(120deg, var(--green-2), color-mix(in srgb, var(--green) 30%, var(--border)) 50%, var(--green-2)) border-box;
-  border-color: transparent;
-  color: var(--ink);
-  font: inherit;
-  font-family: var(--font-stabil-grotesk);
-  font-size: .74rem;
-  font-weight: 650;
-  letter-spacing: .01em;
-  white-space: nowrap;
-  cursor: pointer;
-  overflow: hidden;
   isolation: isolate;
-  box-shadow: 0 4px 14px color-mix(in srgb, var(--green) 22%, transparent);
-  transition: transform .25s cubic-bezier(.2,.8,.2,1.3), box-shadow .25s ease;
+}
+.hero-portrait-glow {
+  position: absolute;
+  left: 50%;
+  top: 9%;
+  z-index: -2;
+  width: 92%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  translate: -50% 0;
+  background:
+    radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--green-2) 34%, transparent), transparent 62%),
+    radial-gradient(circle at 50% 50%, var(--mint) 0 58%, color-mix(in srgb, var(--mint-strong) 60%, transparent) 70%, transparent 71%);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--green) 22%, transparent);
+}
+[data-theme="dark"] .hero-portrait-glow {
+  background:
+    radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--green-2) 30%, transparent), transparent 62%),
+    radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--green) 16%, var(--bg)) 0 58%, color-mix(in srgb, var(--green) 10%, transparent) 70%, transparent 71%);
+}
+.hero-portrait-ring {
+  position: absolute;
+  left: 50%;
+  top: 5%;
+  z-index: -1;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  translate: -50% 0;
+  border: 1.5px dashed color-mix(in srgb, var(--green) 38%, transparent);
+  animation: hero-portrait-spin 40s linear infinite;
+  pointer-events: none;
+}
+.hero-portrait-ring--outer {
+  top: 0;
+  width: 110%;
+  border: 1px solid color-mix(in srgb, var(--green) 14%, transparent);
+  animation: none;
+}
+.hero-portrait-img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 99%);
+          mask-image: linear-gradient(to bottom, #000 78%, transparent 99%);
+}
+
+/* Play button, centred where the tie ends */
+.hero-play {
+  --play-size: 72px;
+  position: absolute;
+  left: 50%;
+  top: 63%;
+  z-index: 2;
+  width: var(--play-size);
+  height: var(--play-size);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  translate: -50% -50%;
+  transition: scale .35s cubic-bezier(.2,.8,.2,1.3);
   -webkit-tap-highlight-color: transparent;
 }
-/* Light sweep across the pill */
-.promo-pill::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--green-2) 22%, transparent) 50%, transparent 70%);
-  transform: translateX(-110%);
-  animation: promo-sweep 3.6s ease-in-out 1.2s infinite;
-  pointer-events: none;
-}
-.promo-pill:hover { transform: translateY(-2px) scale(1.04); box-shadow: 0 8px 22px color-mix(in srgb, var(--green) 34%, transparent); }
-.promo-pill:active { transform: scale(.97); }
-.promo-pill-icon {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 24px;
-  height: 24px;
-  flex: 0 0 auto;
-  border-radius: 50%;
-  background: linear-gradient(145deg, #34c766, #137135);
-  color: #fff;
-  box-shadow: 0 3px 8px rgba(4, 40, 18, .35), inset 0 1px 0 rgba(255, 255, 255, .35);
-  transition: transform .25s ease;
-}
-.promo-pill:hover .promo-pill-icon { transform: scale(1.12); }
-.promo-pill-icon .icon { position: relative; margin-left: 2px; fill: currentColor; stroke-width: 1.4; }
-.promo-pill-ripple {
+.hero-play:hover { scale: 1.08; }
+.hero-play:active { scale: .96; }
+.hero-play:focus-visible { outline: none; }
+.hero-play:focus-visible .hero-play-core { box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--green-2), 0 12px 30px rgba(10, 60, 28, .5); }
+/* Ripple waves radiating outward */
+.hero-play-wave {
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  border: 1.5px solid var(--green-2);
+  border: 2px solid rgba(114, 232, 144, .85);
+  background: rgba(33, 167, 78, .12);
   opacity: 0;
   pointer-events: none;
-  animation: promo-ripple 2.4s cubic-bezier(.2,.6,.3,1) infinite;
+  animation: hero-play-wave 2.7s cubic-bezier(.2,.6,.3,1) infinite;
 }
-.promo-pill-ripple:nth-child(2) { animation-delay: 1.2s; }
-.promo-pill-time { color: var(--muted); font-weight: 500; font-variant-numeric: tabular-nums; }
+.hero-play-wave:nth-child(2) { animation-delay: .9s; }
+.hero-play-wave:nth-child(3) { animation-delay: 1.8s; }
+/* Spinning gradient arc hugging the button */
+.hero-play-orbit {
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, #72e890, rgba(114, 232, 144, 0) 35%, rgba(255, 255, 255, .9) 50%, rgba(114, 232, 144, 0) 70%, #72e890);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
+          mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
+  animation: hero-portrait-spin 3.2s linear infinite;
+  pointer-events: none;
+}
+.hero-play:hover .hero-play-orbit { animation-duration: 1.2s; }
+.hero-play-core {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #4fd67c, #1c9a48 55%, #0f6b30);
+  border: 2px solid rgba(255, 255, 255, .7);
+  box-shadow: 0 12px 30px rgba(10, 60, 28, .5), inset 0 2px 0 rgba(255, 255, 255, .35), inset 0 -6px 14px rgba(0, 40, 15, .35);
+  transition: box-shadow .3s ease;
+}
+/* Breathing inner ring */
+.hero-play-core::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, .45);
+  animation: hero-play-breathe 2.2s ease-in-out infinite;
+}
+.hero-play-core .icon { position: relative; margin-left: 4px; fill: currentColor; stroke-width: 1.2; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .25)); }
+.hero-play:hover .hero-play-core { box-shadow: 0 16px 38px rgba(10, 60, 28, .6), 0 0 0 8px rgba(114, 232, 144, .22), inset 0 2px 0 rgba(255, 255, 255, .35); }
 
-@keyframes promo-ripple {
-  0% { opacity: .9; transform: scale(1); }
-  100% { opacity: 0; transform: scale(2.1); }
+@keyframes hero-play-wave {
+  0% { opacity: .95; transform: scale(1); }
+  100% { opacity: 0; transform: scale(2.2); }
 }
-@keyframes promo-sweep {
-  0%, 55% { transform: translateX(-110%); }
-  100% { transform: translateX(110%); }
+@keyframes hero-play-breathe {
+  0%, 100% { transform: scale(1); opacity: .45; }
+  50% { transform: scale(.86); opacity: .9; }
+}
+@keyframes hero-portrait-spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 830px) {
+  .hero-portrait { justify-self: center; width: min(320px, 86%); margin-top: 8px; }
 }
 
 /* Video lightbox */
@@ -529,21 +589,19 @@ html.has-promo-dialog { overflow: hidden; }
 @keyframes promo-fade-in { from { opacity: 0; } to { opacity: 1; } }
 
 @media (max-width: 600px) {
-  .hero-avatar-stack { gap: 12px; }
-  .promo-pill { font-size: .66rem; gap: 5px; padding: 3px 8px 3px 3px; }
-  .promo-pill-icon { width: 20px; height: 20px; }
-  .promo-pill-time { display: none; }
+  .hero-play { --play-size: 62px; }
   .promo-dialog { width: calc(100vw - 20px); }
   .promo-dialog-frame { border-radius: 14px; }
   .promo-dialog video { border-radius: 13px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .promo-pill,
-  .promo-pill-icon,
+  .hero-play,
   .promo-dialog-close { transition: none; }
-  .promo-pill:hover { transform: none; }
-  .promo-pill-ripple,
-  .promo-pill::after { animation: none; display: none; }
+  .hero-play:hover { scale: none; }
+  .hero-play-wave { animation: none; display: none; }
+  .hero-play-orbit,
+  .hero-play-core::before,
+  .hero-portrait-ring { animation: none; }
   .promo-dialog[open],
   .promo-dialog[open]::backdrop { animation: none; }
 }
@@ -1180,7 +1238,8 @@ a.video-card:hover .video-play { transform: translate(-50%, -50%) scale(1.06); }
   html.is-ready .hero-tagline,
   html.is-ready .hero-intro,
   html.is-ready .hero-actions,
-  html.is-ready .hero-architecture { animation: none; }
+  html.is-ready .hero-architecture,
+  html.is-ready .hero-portrait { animation: none; }
 }
 
 /* ---------- Showcase cards: 3 per row, fully clickable, one-line copy ---------- */

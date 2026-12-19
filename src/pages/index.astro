@@ -16,24 +16,10 @@ import { principles } from '../data/engineering';
 ---
 <BaseLayout>
   <div class="container">
-    <!-- HERO: avatar + name side by side, role under name, then tagline -->
+    <!-- HERO: name, role and tagline on the left; portrait with intro video play button on the right -->
     <section class="hero" aria-labelledby="hero-name">
       <div class="hero-copy">
         <div class="hero-identity">
-          <div class="hero-avatar-stack">
-            <div class="hero-avatar">
-              <img src={site.avatar.src} alt={site.avatar.alt} width="112" height="112" decoding="async" fetchpriority="high" />
-            </div>
-            <button type="button" class="promo-pill" aria-label={`Play intro video (${site.promoVideo.duration})`} aria-haspopup="dialog" aria-controls="promo-video" data-promo-open>
-              <span class="promo-pill-icon" aria-hidden="true">
-                <span class="promo-pill-ripple"></span>
-                <span class="promo-pill-ripple"></span>
-                <Icon name="play" size={11} />
-              </span>
-              <span class="promo-pill-text" aria-hidden="true">Watch intro</span>
-              <span class="promo-pill-time" aria-hidden="true">{site.promoVideo.duration}</span>
-            </button>
-          </div>
           <div class="hero-identity-text">
             <h1 id="hero-name" class="hero-name">{site.name}</h1>
             <p class="eyebrow hero-eyebrow"><span class="eyebrow-mark"></span>{site.role}</p>
@@ -58,78 +44,20 @@ import { principles } from '../data/engineering';
           <a class="text-link text-link--neutral" href="#approach">How I work <Icon name="arrow-down" size={16}/></a>
         </div>
       </div>
-      <div class="hero-architecture" data-hero-architecture>
-        <div class="orbit-board" role="group" aria-label="Explore architecture principles">
-          <svg class="orbit-lines" viewBox="0 0 500 370" aria-hidden="true" focusable="false">
-            <defs>
-              <linearGradient id="orbit-glow" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="currentColor" stop-opacity="0.65" />
-                <stop offset="100%" stop-color="currentColor" stop-opacity="0.12" />
-              </linearGradient>
-              <radialGradient id="orbit-core-glow" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="currentColor" stop-opacity="0.28" />
-                <stop offset="100%" stop-color="currentColor" stop-opacity="0" />
-              </radialGradient>
-              <filter id="orbit-soft" x="-40%" y="-40%" width="180%" height="180%">
-                <feGaussianBlur stdDeviation="1.4" />
-              </filter>
-            </defs>
-            <circle class="orbit-core-glow" cx="250" cy="181" r="78" fill="url(#orbit-core-glow)" />
-            <circle class="orbit-ring orbit-ring--track" cx="250" cy="181" r="136" stroke="currentColor" stroke-width="1" fill="none" opacity=".14" />
-            <circle class="orbit-ring orbit-ring--outer" cx="250" cy="181" r="136" stroke="url(#orbit-glow)" stroke-width="1.35" stroke-dasharray="3 8" fill="none" stroke-linecap="round">
-              <animateTransform attributeName="transform" type="rotate" from="0 250 181" to="360 250 181" dur="22s" repeatCount="indefinite" />
-            </circle>
-            <circle class="orbit-ring orbit-ring--mid" cx="250" cy="181" r="110" stroke="currentColor" stroke-width="1" stroke-dasharray="1 10" fill="none" opacity=".2">
-              <animateTransform attributeName="transform" type="rotate" from="360 250 181" to="0 250 181" dur="16s" repeatCount="indefinite" />
-            </circle>
-            <circle class="orbit-ring orbit-ring--inner" cx="250" cy="181" r="86" stroke="currentColor" stroke-width="1.15" stroke-dasharray="18 10 4 10" fill="none" opacity=".28">
-              <animateTransform attributeName="transform" type="rotate" from="0 250 181" to="-360 250 181" dur="12s" repeatCount="indefinite" />
-            </circle>
-            <g class="orbit-spokes" stroke="currentColor" stroke-width="1.25" fill="none" opacity=".55">
-              <path data-spoke="architecture" d="M250 145V52" />
-              <path data-spoke="scalability" d="M214 155 108 108" />
-              <path data-spoke="reliability" d="M286 155 392 108" />
-              <path data-spoke="security" d="M214 208 108 262" />
-              <path data-spoke="observability" d="M286 208 392 262" />
-              <path data-spoke="delivery" d="M250 217V316" />
-            </g>
-            <g class="orbit-spoke-flows" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
-              <path class="orbit-flow" data-flow="architecture" d="M250 145V52" stroke-dasharray="12 140" />
-              <path class="orbit-flow" data-flow="scalability" d="M214 155 108 108" stroke-dasharray="12 140" />
-              <path class="orbit-flow" data-flow="reliability" d="M286 155 392 108" stroke-dasharray="12 140" />
-              <path class="orbit-flow" data-flow="security" d="M214 208 108 262" stroke-dasharray="12 140" />
-              <path class="orbit-flow" data-flow="observability" d="M286 208 392 262" stroke-dasharray="12 140" />
-              <path class="orbit-flow" data-flow="delivery" d="M250 217V316" stroke-dasharray="12 140" />
-            </g>
-            <circle class="orbit-pulse" cx="250" cy="181" r="52" fill="none" stroke="currentColor" stroke-width="1" />
-            <circle class="orbit-pulse orbit-pulse--late" cx="250" cy="181" r="64" fill="none" stroke="currentColor" stroke-width=".8" />
-            <g class="orbit-hubs" fill="currentColor">
-              <circle class="orbit-dot" cx="250" cy="114" r="3" data-hub="architecture" />
-              <circle class="orbit-dot" cx="250" cy="248" r="3" data-hub="delivery" />
-              <circle class="orbit-dot" cx="185" cy="155" r="3" data-hub="scalability" />
-              <circle class="orbit-dot" cx="318" cy="155" r="3" data-hub="reliability" />
-              <circle class="orbit-dot" cx="185" cy="205" r="3" data-hub="security" />
-              <circle class="orbit-dot" cx="319" cy="205" r="3" data-hub="observability" />
-            </g>
-            <circle class="orbit-tracer" r="4.2" fill="currentColor" filter="url(#orbit-soft)">
-              <animateMotion dur="11s" repeatCount="indefinite" path="M250,45 A136,136 0 1,1 249.9,45" />
-            </circle>
-            <circle class="orbit-tracer orbit-tracer--mid" r="3" fill="currentColor">
-              <animateMotion dur="8s" repeatCount="indefinite" path="M250,71 A110,110 0 1,0 249.9,71" />
-            </circle>
-            <circle class="orbit-tracer orbit-tracer--inner" r="2.6" fill="currentColor">
-              <animateMotion dur="6.5s" repeatCount="indefinite" path="M250,95 A86,86 0 1,1 249.9,95" />
-            </circle>
-          </svg>
-          <button type="button" class="orbit-node orbit-node--top" data-orbit="architecture" aria-pressed="true"><Icon name="layers" size={14}/> System design</button>
-          <button type="button" class="orbit-node orbit-node--left-top" data-orbit="scalability" aria-pressed="false"><Icon name="trending-up" size={14}/> Scalability</button>
-          <button type="button" class="orbit-node orbit-node--right-top" data-orbit="reliability" aria-pressed="false"><Icon name="shield-check" size={14}/> Reliability</button>
-          <button type="button" class="orbit-node orbit-node--left-bottom" data-orbit="security" aria-pressed="false"><Icon name="shield-check" size={14}/> Cybersecurity</button>
-          <button type="button" class="orbit-node orbit-node--right-bottom" data-orbit="observability" aria-pressed="false"><Icon name="activity" size={14}/> Observability</button>
-          <button type="button" class="orbit-node orbit-node--bottom" data-orbit="delivery" aria-pressed="false"><Icon name="trending-up" size={14}/> Delivery</button>
-          <div class="orbit-center" aria-hidden="true"><span class="orbit-center-ring"></span><Icon name="layers" size={26}/><strong>Architecture</strong></div>
+      <div class="hero-portrait">
+        <div class="hero-portrait-stage">
+          <span class="hero-portrait-glow" aria-hidden="true"></span>
+          <span class="hero-portrait-ring" aria-hidden="true"></span>
+          <span class="hero-portrait-ring hero-portrait-ring--outer" aria-hidden="true"></span>
+          <img class="hero-portrait-img" src="/images/abu-sayaf-portrait-cutout.webp" alt={site.avatar.alt} width="475" height="608" decoding="async" fetchpriority="high" />
+          <button type="button" class="hero-play" aria-label={`Play intro video (${site.promoVideo.duration})`} aria-haspopup="dialog" aria-controls="promo-video" data-promo-open>
+            <span class="hero-play-wave" aria-hidden="true"></span>
+            <span class="hero-play-wave" aria-hidden="true"></span>
+            <span class="hero-play-wave" aria-hidden="true"></span>
+            <span class="hero-play-orbit" aria-hidden="true"></span>
+            <span class="hero-play-core" aria-hidden="true"><Icon name="play" size={22} /></span>
+          </button>
         </div>
-        <p class="orbit-caption" data-orbit-caption aria-live="polite">I shape clear boundaries and trade-offs that hold under real production pressure.</p>
       </div>
     </section>
 
