@@ -52,6 +52,13 @@ export const site = {
     automation: 'https://inbox.bajutech.com/',
     ecommerce: 'https://commerce.bajutech.com/',
   },
+  /** Hero promo video. Files live in public/assets/video. */
+  promoVideo: {
+    src: '/assets/video/abu-sayaf-intro.mp4',
+    poster: '/assets/video/abu-sayaf-intro-poster.webp',
+    title: 'Abu Sayaf — portfolio intro',
+    duration: '0:39',
+  },
   cv: { href: '/Abu_Sayaf_CV_2026.pdf', filename: 'Abu_Sayaf_CV_2026.pdf', label: 'Download CV' },
   upwork: {
     topRated: true,

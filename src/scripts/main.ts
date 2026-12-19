@@ -208,11 +208,41 @@ function initCounters(): void {
   els.forEach((el) => io.observe(el));
 }
 
+function initPromoVideo(): void {
+  const dialog = document.querySelector<HTMLDialogElement>('[data-promo-dialog]');
+  const video = dialog?.querySelector<HTMLVideoElement>('[data-promo-video]');
+  if (!dialog || !video || typeof dialog.showModal !== 'function') return;
+
+  const open = (): void => {
+    if (dialog.open) return;
+    if (video.ended) video.currentTime = 0;
+    document.documentElement.classList.add('has-promo-dialog');
+    dialog.showModal();
+    video.play().catch(() => {
+      /* Autoplay refused: the native controls stay available. */
+    });
+  };
+
+  document.querySelectorAll<HTMLButtonElement>('[data-promo-open]').forEach((button) => {
+    button.addEventListener('click', open);
+  });
+  dialog.querySelector<HTMLButtonElement>('[data-promo-close]')?.addEventListener('click', () => dialog.close());
+  // A click on the dialog element itself (not its content) is a click on the backdrop.
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog.addEventListener('close', () => {
+    video.pause();
+    document.documentElement.classList.remove('has-promo-dialog');
+  });
+}
+
 function init(): void {
   initCounters();
   initReveal();
   initTheme();
   initHeroEntrance();
+  initPromoVideo();
 
   const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
   const nav = document.querySelector<HTMLElement>('[data-main-nav]');
