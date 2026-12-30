@@ -111,7 +111,7 @@ async function generateOgImage() {
       <text x="0" y="105" class="title">Abu Sayaf</text>
       
       <!-- Role / Subtitle -->
-      <text x="0" y="152" class="subtitle">Senior Software Engineer &amp; System Architect</text>
+      <text x="0" y="152" class="subtitle">Senior Full-Stack Software Engineer | Applied AI</text>
 
       <!-- Punchy Value Prop -->
       <text x="0" y="205" class="desc">Scalable distributed architectures, cloud platforms, cybersecurity,</text>

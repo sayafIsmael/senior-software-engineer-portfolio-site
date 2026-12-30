@@ -190,7 +190,7 @@ async function generateAll() {
 
   // 4. Generate site.webmanifest
   const manifest = {
-    name: 'Abu Sayaf | Senior Software Engineer & Software Architect',
+    name: 'Abu Sayaf | Senior Full-Stack Software Engineer',
     short_name: 'Abu Sayaf',
     description: 'Abu Sayaf is a senior full-stack software engineer with 10 years of experience in software architecture, distributed systems, security-aware engineering, and production delivery.',
     start_url: '/',
