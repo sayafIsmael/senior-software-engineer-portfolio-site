@@ -54,6 +54,8 @@ export const site = {
     automation: 'https://inbox.bajutech.com/',
     ecommerce: 'https://commerce.bajutech.com/',
   },
+  /** Google Analytics 4 web stream for www.abusayaf.online. */
+  analytics: { gaMeasurementId: 'G-R9W6YCJKN7' },
   /** Hero promo video. Files live in public/assets/video. */
   promoVideo: {
     src: '/assets/video/abu-sayaf-intro.mp4',

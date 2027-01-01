@@ -1,0 +1,37 @@
+---
+import { site } from '../../data/site';
+
+const { gaMeasurementId } = site.analytics;
+---
+<script is:inline define:vars={{ gaMeasurementId }}>
+  (function () {
+    // Only the live domain reports traffic, so local and preview builds do not pollute the data.
+    if (!/^(www\.)?abusayaf\.online$/.test(window.location.hostname)) return;
+
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+
+    // Consent Mode: no advertising storage anywhere. Analytics cookies stay off in the EEA, UK and Switzerland.
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+    gtag('consent', 'default', {
+      analytics_storage: 'denied',
+      region: ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH'],
+    });
+    gtag('js', new Date());
+    gtag('config', gaMeasurementId);
+
+    var tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + gaMeasurementId;
+    document.head.appendChild(tag);
+
+    // Enhanced measurement already records outbound links and the CV download; email, phone and WhatsApp need their own event.
+    document.addEventListener('click', function (event) {
+      var link = event.target instanceof Element ? event.target.closest('a[href]') : null;
+      if (!link) return;
+      var href = link.getAttribute('href');
+      var method = href.indexOf('mailto:') === 0 ? 'email' : href.indexOf('tel:') === 0 ? 'phone' : href.indexOf('https://wa.me/') === 0 ? 'whatsapp' : '';
+      if (method) gtag('event', 'contact_click', { method: method });
+    });
+  })();
+</script>
