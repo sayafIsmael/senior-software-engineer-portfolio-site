@@ -98,7 +98,8 @@ const schema = [
   },
   {
     '@context': 'https://schema.org',
-    '@type': type === 'article' ? 'TechArticle' : 'ProfilePage',
+    '@type': type === 'article' ? 'TechArticle' : pathname === '/' ? 'ProfilePage' : 'WebPage',
+    ...(pathname === '/' ? { mainEntity: { '@id': `${publicUrl}/#person` } } : {}),
     '@id': `${canonical}#webpage`,
     url: canonical,
     name: title,
