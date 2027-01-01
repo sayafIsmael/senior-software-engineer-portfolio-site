@@ -50,7 +50,7 @@ const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
 const canonical = `${publicUrl}${pathname === '/' ? '' : pathname}/`;
 const ogImageUrl = image.startsWith('http') ? image : `${publicUrl}${image.startsWith('/') ? image : '/' + image}`;
 
-const sameAs = [site.links.github, site.links.linkedin, site.links.upwork, site.links.youtube, site.links.instagram, site.links.facebook];
+const sameAs = [site.links.github, site.links.linkedin, site.links.upwork, site.links.youtube, site.links.instagram, site.links.facebook, site.links.x];
 
 const schema = [
   {
@@ -157,7 +157,7 @@ const jsonLd = JSON.stringify(schema).replace(/</g, '\\u003c');
     <link rel="sitemap" type="application/xml" href={`${publicUrl}/sitemap-index.xml`} />
 
     <!-- Open Graph / Facebook / LinkedIn / WhatsApp -->
-    <meta property="og:site_name" content="Abu Sayaf — Senior Full-Stack Software Engineer" />
+    <meta property="og:site_name" content="Abu Sayaf — Senior Software Engineer & Architect" />
     <meta property="og:type" content={type} />
     <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
@@ -167,16 +167,18 @@ const jsonLd = JSON.stringify(schema).replace(/</g, '\\u003c');
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Abu Sayaf — Senior Full-Stack Software Engineer Portfolio" />
+    <meta property="og:image:alt" content="Abu Sayaf — Senior Software Engineer & Architect Portfolio" />
     <meta property="og:locale" content="en_US" />
 
     <!-- Twitter / X Cards -->
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@abusayafdev" />
+    <meta name="twitter:creator" content="@abusayafdev" />
     <meta name="twitter:url" content={canonical} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
-    <meta name="twitter:image:alt" content="Abu Sayaf — Senior Full-Stack Software Engineer Portfolio" />
+    <meta name="twitter:image:alt" content="Abu Sayaf — Senior Software Engineer & Architect Portfolio" />
 
     <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json" set:html={jsonLd} />

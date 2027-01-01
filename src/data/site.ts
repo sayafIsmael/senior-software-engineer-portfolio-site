@@ -5,7 +5,7 @@
  */
 export const site = {
   name: 'Abu Sayaf',
-  role: 'Senior Full-Stack Software Engineer',
+  role: 'Senior Software Engineer & Architect',
   focus: 'Applied AI: LLM, RAG, Agents',
   experienceYears: '8+',
   location: 'Dhaka, Bangladesh',
@@ -42,7 +42,7 @@ export const site = {
   headline: 'I design architecture that turns complexity into scalable, secure, reliable products.',
   intro: 'I build web and mobile products across public procurement, payments, commerce SaaS, and applied AI. At BajuTech, I lead architecture and development for multi-tenant commerce and AI-powered customer service.',
   experienceStatement: 'Designing resilient, efficient, AI-integrated systems built to scale, stay secure, and perform in production.',
-  description: 'Abu Sayaf is a Senior Full-Stack Software Engineer focused on applied AI, working with TypeScript, React, Node.js, and Go. He founded BajuTech and leads engineering for its commerce and customer service platforms.',
+  description: 'Abu Sayaf is a Senior Software Engineer & Architect focused on applied AI, working with TypeScript, React, Node.js, and Go. He founded BajuTech and leads engineering for its commerce and customer service platforms.',
   links: {
     email: 'abusayafcontact@gmail.com', // e.g. hello@your-domain.com
     github: 'https://github.com/sayafIsmael', // e.g. https://github.com/your-handle
@@ -51,6 +51,7 @@ export const site = {
     youtube: 'https://www.youtube.com/@abusayafdev', // paste your real YouTube channel URL
     instagram: 'https://www.instagram.com/abusayafdev/',
     facebook: 'https://www.facebook.com/abusayaftech',
+    x: 'https://x.com/abusayafdev',
     automation: 'https://inbox.bajutech.com/',
     ecommerce: 'https://commerce.bajutech.com/',
   },
