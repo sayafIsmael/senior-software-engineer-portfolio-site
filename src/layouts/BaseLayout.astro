@@ -49,7 +49,7 @@ const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
 const canonical = `${publicUrl}${pathname === '/' ? '' : pathname}/`;
 const ogImageUrl = image.startsWith('http') ? image : `${publicUrl}${image.startsWith('/') ? image : '/' + image}`;
 
-const sameAs = [site.links.github, site.links.linkedin, site.links.upwork, site.links.youtube];
+const sameAs = [site.links.github, site.links.linkedin, site.links.upwork, site.links.youtube, site.links.instagram, site.links.facebook];
 
 const schema = [
   {
@@ -57,6 +57,7 @@ const schema = [
     '@type': 'Person',
     '@id': `${publicUrl}/#person`,
     name: site.name,
+    alternateName: ['abusayafdev', 'sayafIsmael'],
     givenName: 'Abu',
     familyName: 'Sayaf',
     jobTitle: site.role,
@@ -130,6 +131,7 @@ const jsonLd = JSON.stringify(schema).replace(/</g, '\\u003c');
     <meta name="author" content={site.name} />
     <meta name="creator" content={site.name} />
     <meta name="publisher" content={site.name} />
+    <meta name="google-site-verification" content="q2tAZeddNbotu-MZDwvh_9UPWkLFaH9Qf6cTBQ8WBIA" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
     <meta name="format-detection" content="telephone=no, address=no, email=no" />

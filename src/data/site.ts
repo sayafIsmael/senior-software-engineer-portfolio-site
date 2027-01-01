@@ -49,6 +49,8 @@ export const site = {
     linkedin: 'https://www.linkedin.com/in/abu-sayaf-a92136174/', // e.g. https://www.linkedin.com/in/your-handle/
     upwork: 'https://www.upwork.com/freelancers/~016c0b856d16bae9fa', // paste your real Upwork profile URL
     youtube: 'https://www.youtube.com/@abusayafdev', // paste your real YouTube channel URL
+    instagram: 'https://www.instagram.com/abusayafdev/',
+    facebook: 'https://www.facebook.com/abusayaftech',
     automation: 'https://inbox.bajutech.com/',
     ecommerce: 'https://commerce.bajutech.com/',
   },
